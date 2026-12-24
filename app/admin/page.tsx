@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
+import CrestSpinner from "@/components/site/CrestSpinner";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -402,7 +403,7 @@ export default function AdminDashboardPage() {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#F4F2EC]">
         <div className="flex flex-col items-center gap-4">
-          <div className="h-12 w-12 animate-spin border-4 border-[#C89B3C] border-t-transparent" role="status" aria-label="Loading" />
+          <CrestSpinner size={96} />
           <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#5C6573]">Verifying admin access…</p>
         </div>
       </div>

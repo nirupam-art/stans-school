@@ -169,3 +169,77 @@ img {
   animation-timing-function: linear;
   animation-fill-mode: forwards;
 }
+
+/* ==========================
+   3D CREST LOADER
+========================== */
+
+@keyframes crest-spin {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* 36 frames = half a turn; both faces carry the crest, so it loops as a full spin */
+.crest-spin {
+  background: url("/crest-spin.webp") 0 0 / 100% 100% no-repeat;
+  animation: crest-spin 1.6s steps(36) infinite;
+  will-change: transform;
+}
+
+/* Tiny built-in crest that turns straight away while the 3D frames download */
+@keyframes crest-turn {
+  from {
+    transform: perspective(600px) rotateY(0deg);
+  }
+  50% {
+    transform: perspective(600px) rotateY(90deg);
+  }
+  50.01% {
+    transform: perspective(600px) rotateY(-90deg);
+  }
+  to {
+    transform: perspective(600px) rotateY(0deg);
+  }
+}
+
+.crest-still {
+  background: url("data:image/webp;base64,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") 0 0 / 100% 100% no-repeat;
+  animation: crest-turn 1.6s linear infinite;
+}
+
+/* Show one or the other, depending on whether the 3D frames have arrived */
+html:not([data-crest="ready"]) .crest-spin,
+html[data-crest="ready"] .crest-still {
+  display: none;
+}
+
+/* Small loading indicator: turn gently rather than not at all */
+@media (prefers-reduced-motion: reduce) {
+  .crest-spin,
+  .crest-still {
+    animation-duration: 3.2s;
+  }
+}
+
+/* Safety net: never trap a visitor behind the loader if JavaScript fails */
+@keyframes loader-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.page-loader {
+  animation: loader-failsafe 0.4s linear 5s forwards;
+}
+
+@keyframes loader-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.route-loader {
+  animation: loader-in 0.2s ease;
+}

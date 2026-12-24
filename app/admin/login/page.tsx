@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
+import CrestSpinner from "@/components/site/CrestSpinner";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -72,7 +73,7 @@ export default function AdminLoginPage() {
     return (
       <main className="flex min-h-screen items-center justify-center bg-[#0F2747] px-4">
         <div className="flex flex-col items-center gap-3">
-          <div className="h-10 w-10 animate-spin border-4 border-[#C89B3C] border-t-transparent" role="status" aria-label="Loading" />
+          <CrestSpinner size={96} />
           <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-white/60">Loading portal…</p>
         </div>
       </main>
