@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ChevronLeft, ChevronRight, Sparkles, Award, GraduationCap, Shield } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import HeroNewsPopup from "./HeroNewsPopup";
 
@@ -16,12 +16,6 @@ const images = [
   "/hero-images/student1.jpg",
   "/hero-images/student2.jpg",
   "/hero-images/student3.jpg",
-];
-
-const highlights = [
-  { icon: GraduationCap, text: "English Medium" },
-  { icon: Award, text: "Play Group to Class X" },
-  { icon: Shield, text: "Safe & Disciplined Campus" },
 ];
 
 export default function Hero() {

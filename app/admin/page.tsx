@@ -1294,7 +1294,7 @@ export default function AdminDashboardPage() {
                   >
                     {/* Image Box */}
                     <div className="relative aspect-video w-full overflow-hidden bg-slate-950">
-                      {/* eslint-disable-next-html-element-suppression */}
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={photo.src}
                         alt={photo.title}
