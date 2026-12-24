@@ -3,6 +3,7 @@
 import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import {
   supabase,
   getAdmissions,
@@ -22,7 +23,6 @@ import {
   SUPABASE_SQL_SCHEMA,
 } from "@/lib/supabase";
 import {
-  ShieldCheck,
   LogOut,
   Users,
   Bell,
@@ -400,50 +400,43 @@ export default function AdminDashboardPage() {
 
   if (checkingAuth) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-950 text-white">
+      <div className="flex min-h-screen items-center justify-center bg-[#F4F2EC]">
         <div className="flex flex-col items-center gap-4">
-          <div className="h-12 w-12 animate-spin rounded-full border-4 border-yellow-400 border-t-transparent"></div>
-          <p className="text-sm font-semibold tracking-wider text-gray-400">
-            Verifying Admin Credentials...
-          </p>
+          <div className="h-12 w-12 animate-spin border-4 border-[#C89B3C] border-t-transparent" role="status" aria-label="Loading" />
+          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#5C6573]">Verifying admin access…</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
-      {/* Top Navbar */}
-      <header className="sticky top-0 z-40 border-b border-slate-800 bg-slate-900/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
+    <div className="min-h-screen bg-[#F4F2EC] text-[#1C2430]">
+      {/* Top bar */}
+      <header className="sticky top-0 z-40 border-b-[5px] border-[#C89B3C] bg-[#0F2747] text-white">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-yellow-400 text-slate-950 shadow-md">
-              <ShieldCheck size={24} />
-            </div>
+            <Image src="/crest.png" alt="" width={520} height={495} className="h-auto w-12" />
             <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-lg font-bold text-white">St. An&apos;s School</h1>
-                <span className="rounded-full bg-yellow-400/20 px-2 py-0.5 text-xs font-semibold text-yellow-400 border border-yellow-400/30">
-                  Admin Portal
-                </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="text-base font-black uppercase tracking-tight sm:text-lg">St. An&apos;s School</h1>
+                <span className="bg-[#C89B3C] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#0F2747]">Admin Portal</span>
               </div>
-              <p className="text-xs text-slate-400">Logged in as {adminUser}</p>
+              <p className="text-xs text-white/70">Logged in as {adminUser}</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             <Link
               href="/"
               target="_blank"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-300 transition hover:bg-slate-700 hover:text-white"
+              className="hidden h-10 items-center gap-1.5 border-2 border-white/30 px-4 text-xs font-extrabold uppercase tracking-wider text-white transition hover:border-white hover:bg-white hover:text-[#0F2747] sm:inline-flex"
             >
               <ExternalLink size={14} />
               View Website
             </Link>
-
             <button
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-red-600/20 border border-red-500/30 px-3 py-1.5 text-xs font-semibold text-red-400 transition hover:bg-red-600 hover:text-white"
+              className="inline-flex h-10 items-center gap-1.5 bg-[#C89B3C] px-4 text-xs font-extrabold uppercase tracking-wider text-[#0F2747] transition hover:bg-[#E4C06A]"
             >
               <LogOut size={14} />
               Sign Out
@@ -457,12 +450,12 @@ export default function AdminDashboardPage() {
         {/* Toast Notification */}
         {notification && (
           <div
-            className={`mb-6 flex items-center justify-between rounded-xl border p-4 text-sm font-medium ${
+            className={`mb-6 flex items-center justify-between border p-4 text-sm font-medium ${
               notification.type === "success"
-                ? "border-green-500/30 bg-green-950/60 text-green-300"
+                ? "border-l-4 border-green-600 bg-green-50 text-green-800"
                 : notification.type === "error"
-                ? "border-red-500/30 bg-red-950/60 text-red-300"
-                : "border-yellow-500/30 bg-yellow-950/60 text-yellow-300"
+                ? "border-l-4 border-red-600 bg-red-50 text-red-800"
+                : "border-l-4 border-[#C89B3C] bg-[#C89B3C]/10 text-[#6B4E12]"
             }`}
           >
             <div className="flex items-center gap-2.5">
@@ -479,13 +472,13 @@ export default function AdminDashboardPage() {
         )}
 
         {/* Tab Navigation */}
-        <div className="mb-8 flex flex-wrap gap-2 border-b border-slate-800 pb-4">
+        <div className="mb-8 flex flex-wrap gap-2 border-b border-[#E3DED2] pb-4">
           <button
             onClick={() => setActiveTab("admissions")}
-            className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition ${
+            className={`flex items-center gap-2 px-4 py-3 text-xs font-extrabold uppercase tracking-wider transition ${
               activeTab === "admissions"
-                ? "bg-yellow-400 text-slate-950 shadow-lg"
-                : "bg-slate-900 text-slate-400 hover:bg-slate-800 hover:text-slate-200"
+                ? "bg-[#0F2747] text-white"
+                : "bg-white text-[#2E3A4D] hover:bg-[#0F2747]/5 hover:text-[#0F2747]"
             }`}
           >
             <Users size={18} />
@@ -494,10 +487,10 @@ export default function AdminDashboardPage() {
 
           <button
             onClick={() => setActiveTab("announcements")}
-            className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition ${
+            className={`flex items-center gap-2 px-4 py-3 text-xs font-extrabold uppercase tracking-wider transition ${
               activeTab === "announcements"
-                ? "bg-yellow-400 text-slate-950 shadow-lg"
-                : "bg-slate-900 text-slate-400 hover:bg-slate-800 hover:text-slate-200"
+                ? "bg-[#0F2747] text-white"
+                : "bg-white text-[#2E3A4D] hover:bg-[#0F2747]/5 hover:text-[#0F2747]"
             }`}
           >
             <Bell size={18} />
@@ -506,10 +499,10 @@ export default function AdminDashboardPage() {
 
           <button
             onClick={() => setActiveTab("gallery")}
-            className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition ${
+            className={`flex items-center gap-2 px-4 py-3 text-xs font-extrabold uppercase tracking-wider transition ${
               activeTab === "gallery"
-                ? "bg-yellow-400 text-slate-950 shadow-lg"
-                : "bg-slate-900 text-slate-400 hover:bg-slate-800 hover:text-slate-200"
+                ? "bg-[#0F2747] text-white"
+                : "bg-white text-[#2E3A4D] hover:bg-[#0F2747]/5 hover:text-[#0F2747]"
             }`}
           >
             <ImageIcon size={18} />
@@ -518,10 +511,10 @@ export default function AdminDashboardPage() {
 
           <button
             onClick={() => setActiveTab("database")}
-            className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition ${
+            className={`flex items-center gap-2 px-4 py-3 text-xs font-extrabold uppercase tracking-wider transition ${
               activeTab === "database"
-                ? "bg-yellow-400 text-slate-950 shadow-lg"
-                : "bg-slate-900 text-slate-400 hover:bg-slate-800 hover:text-slate-200"
+                ? "bg-[#0F2747] text-white"
+                : "bg-white text-[#2E3A4D] hover:bg-[#0F2747]/5 hover:text-[#0F2747]"
             }`}
           >
             <Database size={18} />
@@ -534,34 +527,34 @@ export default function AdminDashboardPage() {
           <div className="space-y-6">
             {/* Stats Cards */}
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-              <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4">
-                <p className="text-xs font-medium text-slate-400">Total Enquiries</p>
-                <p className="mt-1 text-2xl font-black text-white">{stats.total}</p>
+              <div className="border-t-4 border-[#0F2747] bg-white p-4">
+                <p className="text-xs font-medium text-[#5C6573]">Total Enquiries</p>
+                <p className="mt-1 text-2xl font-black text-[#0F2747]">{stats.total}</p>
               </div>
-              <div className="rounded-2xl border border-yellow-500/20 bg-yellow-950/20 p-4">
-                <p className="text-xs font-medium text-yellow-400">Pending Review</p>
-                <p className="mt-1 text-2xl font-black text-yellow-400">{stats.pending}</p>
+              <div className="border-t-4 border-[#C89B3C] bg-white p-4">
+                <p className="text-xs font-medium text-[#A87B22]">Pending Review</p>
+                <p className="mt-1 text-2xl font-black text-[#A87B22]">{stats.pending}</p>
               </div>
-              <div className="rounded-2xl border border-blue-500/20 bg-blue-950/20 p-4">
-                <p className="text-xs font-medium text-blue-400">Contacted</p>
-                <p className="mt-1 text-2xl font-black text-blue-400">{stats.contacted}</p>
+              <div className="border-t-4 border-blue-600 bg-white p-4">
+                <p className="text-xs font-medium text-blue-700">Contacted</p>
+                <p className="mt-1 text-2xl font-black text-blue-700">{stats.contacted}</p>
               </div>
-              <div className="rounded-2xl border border-green-500/20 bg-green-950/20 p-4">
-                <p className="text-xs font-medium text-green-400">Admitted</p>
-                <p className="mt-1 text-2xl font-black text-green-400">{stats.admitted}</p>
+              <div className="border-t-4 border-green-600 bg-white p-4">
+                <p className="text-xs font-medium text-green-700">Admitted</p>
+                <p className="mt-1 text-2xl font-black text-green-700">{stats.admitted}</p>
               </div>
             </div>
 
             {/* Filter Bar */}
-            <div className="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900 p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 border border-[#E3DED2] bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="relative flex-1">
-                <Search size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
+                <Search size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7A828E]" />
                 <input
                   type="text"
                   placeholder="Search by student, parent, phone, or class..."
                   value={admissionsSearch}
                   onChange={(e) => setAdmissionsSearch(e.target.value)}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 py-2 pl-10 pr-4 text-sm text-slate-100 placeholder-slate-500 outline-none focus:border-yellow-400"
+                  className="w-full border border-[#D9D3C4] bg-white py-2 pl-10 pr-4 text-sm text-[#1C2430] placeholder-[#9AA1AB] outline-none focus:border-[#0F2747]"
                 />
               </div>
 
@@ -569,7 +562,7 @@ export default function AdminDashboardPage() {
                 <select
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value)}
-                  className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-200 outline-none focus:border-yellow-400"
+                  className="border border-[#D9D3C4] bg-white px-3 py-2 text-sm text-[#1C2430] outline-none focus:border-[#0F2747]"
                 >
                   <option value="ALL">All Statuses</option>
                   <option value="PENDING">Pending</option>
@@ -581,7 +574,7 @@ export default function AdminDashboardPage() {
                 <button
                   onClick={loadAdmissionsData}
                   disabled={loadingAdmissions}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-sm font-semibold text-slate-300 transition hover:bg-slate-700 disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 border border-[#D9D3C4] bg-white px-3 py-2 text-sm font-semibold text-[#2E3A4D] transition hover:bg-[#F4F2EC] disabled:opacity-50"
                   title="Refresh admissions list"
                 >
                   <RefreshCw size={16} className={loadingAdmissions ? "animate-spin" : ""} />
@@ -592,10 +585,10 @@ export default function AdminDashboardPage() {
 
             {/* Admissions Table & Detail View */}
             <div className="grid gap-6 lg:grid-cols-3">
-              <div className="rounded-2xl border border-slate-800 bg-slate-900 overflow-hidden lg:col-span-2">
+              <div className="border border-[#E3DED2] bg-white overflow-hidden lg:col-span-2">
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left text-sm text-slate-300">
-                    <thead className="border-b border-slate-800 bg-slate-950/60 text-xs uppercase text-slate-400 font-bold">
+                  <table className="w-full text-left text-sm text-[#2E3A4D]">
+                    <thead className="border-b border-[#E3DED2] bg-[#0F2747] text-xs uppercase tracking-wider text-white font-extrabold">
                       <tr>
                         <th className="px-4 py-3.5">Student</th>
                         <th className="px-4 py-3.5">Class</th>
@@ -604,10 +597,10 @@ export default function AdminDashboardPage() {
                         <th className="px-4 py-3.5 text-right">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-800/60">
+                    <tbody className="divide-y divide-[#E3DED2]">
                       {filteredAdmissions.length === 0 ? (
                         <tr>
-                          <td colSpan={5} className="px-4 py-10 text-center text-slate-500">
+                          <td colSpan={5} className="px-4 py-10 text-center text-[#7A828E]">
                             {loadingAdmissions
                               ? "Loading admissions from Supabase..."
                               : "No admission enquiries found."}
@@ -618,41 +611,41 @@ export default function AdminDashboardPage() {
                           <tr
                             key={adm.id}
                             onClick={() => setSelectedAdmission(adm)}
-                            className={`cursor-pointer transition hover:bg-slate-800/50 ${
-                              selectedAdmission?.id === adm.id ? "bg-slate-800/80" : ""
+                            className={`cursor-pointer transition hover:bg-[#F4F2EC] ${
+                              selectedAdmission?.id === adm.id ? "bg-[#C89B3C]/10" : ""
                             }`}
                           >
-                            <td className="px-4 py-3.5 font-bold text-white">
+                            <td className="px-4 py-3.5 font-bold text-[#0F2747]">
                               <div>{adm.student_name}</div>
-                              <div className="text-xs text-slate-400 font-normal">
+                              <div className="text-xs text-[#5C6573] font-normal">
                                 Parent: {adm.father_name}
                               </div>
                             </td>
                             <td className="px-4 py-3.5">
-                              <span className="rounded-md bg-slate-800 px-2 py-1 text-xs font-semibold text-yellow-400 border border-slate-700">
+                              <span className="bg-[#0F2747] px-2 py-1 text-xs font-bold text-white">
                                 {adm.class_applying}
                               </span>
                             </td>
-                            <td className="px-4 py-3.5 text-xs text-slate-300">
+                            <td className="px-4 py-3.5 text-xs text-[#2E3A4D]">
                               <a
                                 href={`tel:${adm.mobile}`}
                                 onClick={(e) => e.stopPropagation()}
-                                className="font-semibold text-yellow-400 hover:underline block"
+                                className="font-semibold text-[#A87B22] hover:underline block"
                               >
                                 {adm.mobile}
                               </a>
-                              <span className="text-slate-400">{adm.email}</span>
+                              <span className="text-[#5C6573]">{adm.email}</span>
                             </td>
                             <td className="px-4 py-3.5">
                               <span
-                                className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                                className={` px-2.5 py-0.5 text-xs font-bold ${
                                   (adm.status || "Pending") === "Pending"
-                                    ? "bg-yellow-400/10 text-yellow-400 border border-yellow-400/20"
+                                    ? "bg-[#C89B3C]/15 text-[#7A5A16] border border-[#C89B3C]/40"
                                     : adm.status === "Contacted"
-                                    ? "bg-blue-400/10 text-blue-400 border border-blue-400/20"
+                                    ? "bg-blue-50 text-blue-800 border border-blue-200"
                                     : adm.status === "Admitted"
-                                    ? "bg-green-400/10 text-green-400 border border-green-400/20"
-                                    : "bg-red-400/10 text-red-400 border border-red-400/20"
+                                    ? "bg-green-50 text-green-800 border border-green-200"
+                                    : "bg-red-50 text-red-800 border border-red-200"
                                 }`}
                               >
                                 {adm.status || "Pending"}
@@ -664,7 +657,7 @@ export default function AdminDashboardPage() {
                                   e.stopPropagation();
                                   if (adm.id) handleDeleteAdmission(adm.id);
                                 }}
-                                className="rounded-lg p-1.5 text-slate-400 hover:bg-red-500/20 hover:text-red-400 transition"
+                                className="p-1.5 text-[#5C6573] hover:bg-red-50 hover:text-red-700 transition"
                                 title="Delete enquiry"
                               >
                                 <Trash2 size={16} />
@@ -679,19 +672,19 @@ export default function AdminDashboardPage() {
               </div>
 
               {/* Detail Sidebar */}
-              <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
+              <div className="border border-[#E3DED2] bg-white p-5">
                 {selectedAdmission ? (
                   <div className="space-y-5">
-                    <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+                    <div className="flex items-center justify-between border-b border-[#E3DED2] pb-3">
                       <div>
-                        <h3 className="text-lg font-bold text-white">
+                        <h3 className="text-lg font-bold text-[#0F2747]">
                           {selectedAdmission.student_name}
                         </h3>
-                        <p className="text-xs text-yellow-400">
+                        <p className="text-xs text-[#A87B22]">
                           Class: {selectedAdmission.class_applying}
                         </p>
                       </div>
-                      <span className="text-xs text-slate-400">
+                      <span className="text-xs text-[#5C6573]">
                         {selectedAdmission.created_at
                           ? new Date(selectedAdmission.created_at).toLocaleDateString()
                           : "Recent"}
@@ -700,7 +693,7 @@ export default function AdminDashboardPage() {
 
                     {/* Status Changer */}
                     <div>
-                      <label className="mb-1.5 block text-xs font-semibold text-slate-400">
+                      <label className="mb-1.5 block text-xs font-semibold text-[#5C6573]">
                         Application Status
                       </label>
                       <select
@@ -710,7 +703,7 @@ export default function AdminDashboardPage() {
                             handleStatusChange(selectedAdmission.id, e.target.value);
                           }
                         }}
-                        className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-sm font-semibold text-slate-100 outline-none focus:border-yellow-400"
+                        className="w-full border border-[#D9D3C4] bg-white px-3 py-2 text-sm font-semibold text-[#1C2430] outline-none focus:border-[#0F2747]"
                       >
                         <option value="Pending">⏳ Pending</option>
                         <option value="Contacted">📞 Contacted</option>
@@ -722,23 +715,23 @@ export default function AdminDashboardPage() {
                     {/* Student & Parent Info */}
                     <div className="space-y-3 text-sm">
                       <div>
-                        <span className="text-xs text-slate-400 block">Date of Birth</span>
-                        <span className="font-semibold text-slate-200">
+                        <span className="text-xs text-[#5C6573] block">Date of Birth</span>
+                        <span className="font-semibold text-[#1C2430]">
                           {selectedAdmission.dob || "Not specified"} ({selectedAdmission.gender})
                         </span>
                       </div>
 
                       <div>
-                        <span className="text-xs text-slate-400 block">Father&apos;s Name</span>
-                        <span className="font-semibold text-slate-200">
+                        <span className="text-xs text-[#5C6573] block">Father&apos;s Name</span>
+                        <span className="font-semibold text-[#1C2430]">
                           {selectedAdmission.father_name}
                         </span>
                       </div>
 
                       {selectedAdmission.mother_name && (
                         <div>
-                          <span className="text-xs text-slate-400 block">Mother&apos;s Name</span>
-                          <span className="font-semibold text-slate-200">
+                          <span className="text-xs text-[#5C6573] block">Mother&apos;s Name</span>
+                          <span className="font-semibold text-[#1C2430]">
                             {selectedAdmission.mother_name}
                           </span>
                         </div>
@@ -748,13 +741,13 @@ export default function AdminDashboardPage() {
                       <div className="flex gap-2 pt-2">
                         <a
                           href={`tel:${selectedAdmission.mobile}`}
-                          className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-yellow-400 px-3 py-2 text-xs font-bold text-slate-950 shadow transition hover:bg-yellow-500"
+                          className="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#C89B3C] px-3 py-2 text-xs font-bold text-[#0F2747] shadow transition hover:bg-[#E4C06A]"
                         >
                           <Phone size={14} /> Call ({selectedAdmission.mobile})
                         </a>
                         <a
                           href={`mailto:${selectedAdmission.email}`}
-                          className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-bold text-slate-200 transition hover:bg-slate-700"
+                          className="flex-1 inline-flex items-center justify-center gap-1.5 border border-[#D9D3C4] bg-white px-3 py-2 text-xs font-bold text-[#1C2430] transition hover:bg-[#F4F2EC]"
                         >
                           <Mail size={14} /> Email
                         </a>
@@ -762,8 +755,8 @@ export default function AdminDashboardPage() {
 
                       {selectedAdmission.address && (
                         <div className="pt-2">
-                          <span className="text-xs text-slate-400 block">Address</span>
-                          <p className="text-xs text-slate-300 leading-relaxed bg-slate-950 p-2.5 rounded-xl border border-slate-800 mt-1">
+                          <span className="text-xs text-[#5C6573] block">Address</span>
+                          <p className="text-xs text-[#2E3A4D] leading-relaxed bg-[#F4F2EC] p-2.5 border border-[#E3DED2] mt-1">
                             {selectedAdmission.address}
                           </p>
                         </div>
@@ -771,8 +764,8 @@ export default function AdminDashboardPage() {
 
                       {selectedAdmission.query && (
                         <div className="pt-1">
-                          <span className="text-xs text-slate-400 block">Parent Query</span>
-                          <p className="text-xs text-slate-300 leading-relaxed bg-slate-950 p-2.5 rounded-xl border border-slate-800 mt-1 italic">
+                          <span className="text-xs text-[#5C6573] block">Parent Query</span>
+                          <p className="text-xs text-[#2E3A4D] leading-relaxed bg-[#F4F2EC] p-2.5 border border-[#E3DED2] mt-1 italic">
                             &quot;{selectedAdmission.query}&quot;
                           </p>
                         </div>
@@ -780,7 +773,7 @@ export default function AdminDashboardPage() {
                     </div>
                   </div>
                 ) : (
-                  <div className="py-16 text-center text-slate-500">
+                  <div className="py-16 text-center text-[#7A828E]">
                     <FileText size={36} className="mx-auto mb-3 opacity-40" />
                     <p className="text-sm font-semibold">Select an enquiry to view full details</p>
                   </div>
@@ -795,15 +788,15 @@ export default function AdminDashboardPage() {
           <div className="space-y-6">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h2 className="text-xl font-bold text-white">Live Announcements & News</h2>
-                <p className="text-xs text-slate-400">
+                <h2 className="text-2xl font-black uppercase tracking-tight text-[#0F2747]">Live Announcements & News</h2>
+                <p className="text-xs text-[#5C6573]">
                   Manage notifications displayed on the homepage popup and bulletins.
                 </p>
               </div>
 
               <button
                 onClick={() => setShowAddAnnouncement(!showAddAnnouncement)}
-                className="inline-flex items-center gap-2 rounded-xl bg-yellow-400 px-4 py-2.5 text-sm font-bold text-slate-950 shadow-lg transition hover:bg-yellow-500"
+                className="inline-flex items-center gap-2 bg-[#C89B3C] px-4 py-2.5 text-sm font-bold text-[#0F2747] shadow-lg transition hover:bg-[#E4C06A]"
               >
                 <Plus size={18} />
                 {showAddAnnouncement ? "Close Form" : "New Announcement"}
@@ -814,13 +807,13 @@ export default function AdminDashboardPage() {
             {showAddAnnouncement && (
               <form
                 onSubmit={handleAddAnnouncement}
-                className="rounded-2xl border border-yellow-400/30 bg-slate-900 p-6 space-y-4 shadow-xl"
+                className="border-t-4 border-[#C89B3C] bg-white p-6 space-y-4 shadow-xl"
               >
-                <h3 className="text-base font-bold text-white">Publish New Announcement</h3>
+                <h3 className="text-base font-black uppercase tracking-tight text-[#0F2747]">Publish New Announcement</h3>
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-300">
+                    <label className="mb-1 block text-xs font-semibold text-[#2E3A4D]">
                       Title *
                     </label>
                     <input
@@ -829,12 +822,12 @@ export default function AdminDashboardPage() {
                       placeholder="e.g. Rakshabandhan Celebration Notice"
                       value={newTitle}
                       onChange={(e) => setNewTitle(e.target.value)}
-                      className="w-full rounded-xl border border-slate-700 bg-slate-950 p-2.5 text-sm text-white outline-none focus:border-yellow-400"
+                      className="w-full border border-[#D9D3C4] bg-white p-2.5 text-sm text-[#0F2747] outline-none focus:border-[#0F2747]"
                     />
                   </div>
 
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-300">
+                    <label className="mb-1 block text-xs font-semibold text-[#2E3A4D]">
                       Tag / Category
                     </label>
                     <input
@@ -842,12 +835,12 @@ export default function AdminDashboardPage() {
                       placeholder="e.g. Holiday, Event, Admissions, Notice"
                       value={newTag}
                       onChange={(e) => setNewTag(e.target.value)}
-                      className="w-full rounded-xl border border-slate-700 bg-slate-950 p-2.5 text-sm text-white outline-none focus:border-yellow-400"
+                      className="w-full border border-[#D9D3C4] bg-white p-2.5 text-sm text-[#0F2747] outline-none focus:border-[#0F2747]"
                     />
                   </div>
 
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-300">
+                    <label className="mb-1 block text-xs font-semibold text-[#2E3A4D]">
                       Display Date
                     </label>
                     <input
@@ -855,12 +848,12 @@ export default function AdminDashboardPage() {
                       placeholder="e.g. August 2026 or Important Notice"
                       value={newDate}
                       onChange={(e) => setNewDate(e.target.value)}
-                      className="w-full rounded-xl border border-slate-700 bg-slate-950 p-2.5 text-sm text-white outline-none focus:border-yellow-400"
+                      className="w-full border border-[#D9D3C4] bg-white p-2.5 text-sm text-[#0F2747] outline-none focus:border-[#0F2747]"
                     />
                   </div>
 
                   <div className="sm:col-span-2">
-                    <label className="mb-1 block text-xs font-semibold text-slate-300">
+                    <label className="mb-1 block text-xs font-semibold text-[#2E3A4D]">
                       Description / Content
                     </label>
                     <textarea
@@ -868,25 +861,25 @@ export default function AdminDashboardPage() {
                       placeholder="Brief details about the announcement..."
                       value={newDesc}
                       onChange={(e) => setNewDesc(e.target.value)}
-                      className="w-full rounded-xl border border-slate-700 bg-slate-950 p-2.5 text-sm text-white outline-none focus:border-yellow-400 resize-none"
+                      className="w-full border border-[#D9D3C4] bg-white p-2.5 text-sm text-[#0F2747] outline-none focus:border-[#0F2747] resize-none"
                     />
                   </div>
 
                   {/* Redirection / Destination Section */}
-                  <div className="sm:col-span-2 border-t border-slate-800 pt-4 mt-2">
-                    <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-yellow-400">
+                  <div className="sm:col-span-2 border-t border-[#E3DED2] pt-4 mt-2">
+                    <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-[#A87B22]">
                       Click Action &amp; Redirection Option
                     </label>
-                    <p className="mb-3 text-xs text-slate-400">
+                    <p className="mb-3 text-xs text-[#5C6573]">
                       Select where users go when they click this news item. Choose &quot;Notice Detail Popup&quot; if it has no separate page link.
                     </p>
 
                     <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
                       <label
-                        className={`flex items-center gap-2.5 rounded-xl border p-3 cursor-pointer text-xs font-medium transition ${
+                        className={`flex items-center gap-2.5 border p-3 cursor-pointer text-xs font-medium transition ${
                           redirectOption === "none"
-                            ? "border-yellow-400 bg-yellow-400/10 text-white font-bold"
-                            : "border-slate-800 bg-slate-950 text-slate-300 hover:border-slate-700"
+                            ? "border-[#0F2747] bg-[#0F2747]/5 text-[#0F2747] font-bold"
+                            : "border-[#D9D3C4] bg-white text-[#2E3A4D] hover:border-[#C89B3C]"
                         }`}
                       >
                         <input
@@ -895,16 +888,16 @@ export default function AdminDashboardPage() {
                           value="none"
                           checked={redirectOption === "none"}
                           onChange={(e) => setRedirectOption(e.target.value)}
-                          className="accent-yellow-400"
+                          className="accent-[#0F2747]"
                         />
                         <span>📄 Notice Detail Popup (No Redirect)</span>
                       </label>
 
                       <label
-                        className={`flex items-center gap-2.5 rounded-xl border p-3 cursor-pointer text-xs font-medium transition ${
+                        className={`flex items-center gap-2.5 border p-3 cursor-pointer text-xs font-medium transition ${
                           redirectOption === "/admissions"
-                            ? "border-yellow-400 bg-yellow-400/10 text-white font-bold"
-                            : "border-slate-800 bg-slate-950 text-slate-300 hover:border-slate-700"
+                            ? "border-[#0F2747] bg-[#0F2747]/5 text-[#0F2747] font-bold"
+                            : "border-[#D9D3C4] bg-white text-[#2E3A4D] hover:border-[#C89B3C]"
                         }`}
                       >
                         <input
@@ -913,16 +906,16 @@ export default function AdminDashboardPage() {
                           value="/admissions"
                           checked={redirectOption === "/admissions"}
                           onChange={(e) => setRedirectOption(e.target.value)}
-                          className="accent-yellow-400"
+                          className="accent-[#0F2747]"
                         />
                         <span>🎓 Admissions Page (/admissions)</span>
                       </label>
 
                       <label
-                        className={`flex items-center gap-2.5 rounded-xl border p-3 cursor-pointer text-xs font-medium transition ${
+                        className={`flex items-center gap-2.5 border p-3 cursor-pointer text-xs font-medium transition ${
                           redirectOption === "/contact"
-                            ? "border-yellow-400 bg-yellow-400/10 text-white font-bold"
-                            : "border-slate-800 bg-slate-950 text-slate-300 hover:border-slate-700"
+                            ? "border-[#0F2747] bg-[#0F2747]/5 text-[#0F2747] font-bold"
+                            : "border-[#D9D3C4] bg-white text-[#2E3A4D] hover:border-[#C89B3C]"
                         }`}
                       >
                         <input
@@ -931,16 +924,16 @@ export default function AdminDashboardPage() {
                           value="/contact"
                           checked={redirectOption === "/contact"}
                           onChange={(e) => setRedirectOption(e.target.value)}
-                          className="accent-yellow-400"
+                          className="accent-[#0F2747]"
                         />
                         <span>📞 Contact Us Page (/contact)</span>
                       </label>
 
                       <label
-                        className={`flex items-center gap-2.5 rounded-xl border p-3 cursor-pointer text-xs font-medium transition ${
+                        className={`flex items-center gap-2.5 border p-3 cursor-pointer text-xs font-medium transition ${
                           redirectOption === "/gallery"
-                            ? "border-yellow-400 bg-yellow-400/10 text-white font-bold"
-                            : "border-slate-800 bg-slate-950 text-slate-300 hover:border-slate-700"
+                            ? "border-[#0F2747] bg-[#0F2747]/5 text-[#0F2747] font-bold"
+                            : "border-[#D9D3C4] bg-white text-[#2E3A4D] hover:border-[#C89B3C]"
                         }`}
                       >
                         <input
@@ -949,16 +942,16 @@ export default function AdminDashboardPage() {
                           value="/gallery"
                           checked={redirectOption === "/gallery"}
                           onChange={(e) => setRedirectOption(e.target.value)}
-                          className="accent-yellow-400"
+                          className="accent-[#0F2747]"
                         />
                         <span>🖼️ Photo Gallery (/gallery)</span>
                       </label>
 
                       <label
-                        className={`flex items-center gap-2.5 rounded-xl border p-3 cursor-pointer text-xs font-medium transition ${
+                        className={`flex items-center gap-2.5 border p-3 cursor-pointer text-xs font-medium transition ${
                           redirectOption === "/facilities"
-                            ? "border-yellow-400 bg-yellow-400/10 text-white font-bold"
-                            : "border-slate-800 bg-slate-950 text-slate-300 hover:border-slate-700"
+                            ? "border-[#0F2747] bg-[#0F2747]/5 text-[#0F2747] font-bold"
+                            : "border-[#D9D3C4] bg-white text-[#2E3A4D] hover:border-[#C89B3C]"
                         }`}
                       >
                         <input
@@ -967,16 +960,16 @@ export default function AdminDashboardPage() {
                           value="/facilities"
                           checked={redirectOption === "/facilities"}
                           onChange={(e) => setRedirectOption(e.target.value)}
-                          className="accent-yellow-400"
+                          className="accent-[#0F2747]"
                         />
                         <span>🏫 Facilities Page (/facilities)</span>
                       </label>
 
                       <label
-                        className={`flex items-center gap-2.5 rounded-xl border p-3 cursor-pointer text-xs font-medium transition ${
+                        className={`flex items-center gap-2.5 border p-3 cursor-pointer text-xs font-medium transition ${
                           redirectOption === "custom"
-                            ? "border-yellow-400 bg-yellow-400/10 text-white font-bold"
-                            : "border-slate-800 bg-slate-950 text-slate-300 hover:border-slate-700"
+                            ? "border-[#0F2747] bg-[#0F2747]/5 text-[#0F2747] font-bold"
+                            : "border-[#D9D3C4] bg-white text-[#2E3A4D] hover:border-[#C89B3C]"
                         }`}
                       >
                         <input
@@ -985,7 +978,7 @@ export default function AdminDashboardPage() {
                           value="custom"
                           checked={redirectOption === "custom"}
                           onChange={(e) => setRedirectOption(e.target.value)}
-                          className="accent-yellow-400"
+                          className="accent-[#0F2747]"
                         />
                         <span>🔗 Custom URL / External Link</span>
                       </label>
@@ -999,7 +992,7 @@ export default function AdminDashboardPage() {
                           placeholder="Enter custom path or URL (e.g. /events or https://...)"
                           value={customHref}
                           onChange={(e) => setCustomHref(e.target.value)}
-                          className="w-full rounded-xl border border-slate-700 bg-slate-950 p-2.5 text-sm text-white outline-none focus:border-yellow-400"
+                          className="w-full border border-[#D9D3C4] bg-white p-2.5 text-sm text-[#0F2747] outline-none focus:border-[#0F2747]"
                         />
                       </div>
                     )}
@@ -1010,14 +1003,14 @@ export default function AdminDashboardPage() {
                   <button
                     type="button"
                     onClick={() => setShowAddAnnouncement(false)}
-                    className="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2 text-sm font-semibold text-slate-300 hover:bg-slate-700"
+                    className="border border-[#D9D3C4] bg-white px-4 py-2 text-sm font-semibold text-[#2E3A4D] hover:bg-[#F4F2EC]"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={savingAnnouncement}
-                    className="rounded-xl bg-yellow-400 px-5 py-2 text-sm font-bold text-slate-950 shadow hover:bg-yellow-500 disabled:opacity-50"
+                    className="bg-[#C89B3C] px-5 py-2 text-sm font-bold text-[#0F2747] shadow hover:bg-[#E4C06A] disabled:opacity-50"
                   >
                     {savingAnnouncement ? "Publishing..." : "Publish Announcement"}
                   </button>
@@ -1028,22 +1021,22 @@ export default function AdminDashboardPage() {
             {/* Announcements List */}
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {announcements.length === 0 ? (
-                <div className="col-span-full rounded-2xl border border-slate-800 bg-slate-900 py-12 text-center text-slate-500">
+                <div className="col-span-full border border-[#E3DED2] bg-white py-12 text-center text-[#7A828E]">
                   {loadingAnnouncements ? "Loading announcements..." : "No announcements published yet."}
                 </div>
               ) : (
                 announcements.map((item) => (
                   <div
                     key={item.id}
-                    className={`flex flex-col justify-between rounded-2xl border p-5 transition ${
+                    className={`flex flex-col justify-between border p-5 transition ${
                       item.is_active
-                        ? "border-slate-800 bg-slate-900 shadow-md"
-                        : "border-slate-800/40 bg-slate-950/60 opacity-60"
+                        ? "border-[#E3DED2] bg-white shadow-md"
+                        : "border-[#E3DED2] bg-[#F4F2EC] opacity-60"
                     }`}
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
-                        <span className="rounded-full bg-yellow-400/20 px-2.5 py-0.5 text-xs font-bold text-yellow-400 border border-yellow-400/30">
+                        <span className="bg-[#0F2747] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-[#E4C06A]">
                           {item.tag || "General"}
                         </span>
 
@@ -1052,10 +1045,10 @@ export default function AdminDashboardPage() {
                             onClick={() => {
                               if (item.id) handleToggleAnnouncement(item.id, !!item.is_active);
                             }}
-                            className={`text-xs px-2 py-0.5 rounded-full font-semibold border ${
+                            className={`text-xs px-2 py-0.5 font-semibold border ${
                               item.is_active
-                                ? "bg-green-500/20 text-green-400 border-green-500/30"
-                                : "bg-slate-800 text-slate-400 border-slate-700"
+                                ? "bg-green-50 text-green-800 border-green-300"
+                                : "bg-[#F4F2EC] text-[#5C6573] border-[#D9D3C4]"
                             }`}
                           >
                             {item.is_active ? "Active" : "Hidden"}
@@ -1064,7 +1057,7 @@ export default function AdminDashboardPage() {
                             onClick={() => {
                               if (item.id) handleDeleteAnnouncement(item.id);
                             }}
-                            className="text-slate-500 hover:text-red-400"
+                            className="text-[#7A828E] hover:text-red-700"
                             title="Delete"
                           >
                             <Trash2 size={16} />
@@ -1072,19 +1065,19 @@ export default function AdminDashboardPage() {
                         </div>
                       </div>
 
-                      <h3 className="mt-3 text-base font-bold text-white">{item.title}</h3>
-                      <p className="mt-1 text-xs text-slate-400 flex items-center gap-1">
+                      <h3 className="mt-3 text-base font-bold text-[#0F2747]">{item.title}</h3>
+                      <p className="mt-1 text-xs text-[#5C6573] flex items-center gap-1">
                         <Calendar size={13} /> {item.date}
                       </p>
 
                       {item.description && (
-                        <p className="mt-3 text-xs text-slate-300 leading-relaxed">
+                        <p className="mt-3 text-xs text-[#2E3A4D] leading-relaxed">
                           {item.description}
                         </p>
                       )}
                     </div>
 
-                    <div className="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                    <div className="mt-4 pt-3 border-t border-[#E3DED2] flex items-center justify-between text-xs text-[#5C6573]">
                       <span>Target: {item.href && item.href !== "/news" ? item.href : "Notice Detail Popup (No Redirect)"}</span>
                     </div>
                   </div>
@@ -1099,8 +1092,8 @@ export default function AdminDashboardPage() {
           <div className="space-y-6">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h2 className="text-xl font-bold text-white">School Photo Gallery Management</h2>
-                <p className="text-xs text-slate-400">
+                <h2 className="text-2xl font-black uppercase tracking-tight text-[#0F2747]">School Photo Gallery Management</h2>
+                <p className="text-xs text-[#5C6573]">
                   Upload new photos, edit details, or delete pictures displayed in the school gallery.
                 </p>
               </div>
@@ -1109,7 +1102,7 @@ export default function AdminDashboardPage() {
                 <button
                   onClick={loadGalleryData}
                   disabled={loadingGallery}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 px-3.5 py-2.5 text-sm font-semibold text-slate-300 transition hover:bg-slate-700 disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 border border-[#D9D3C4] bg-white px-3.5 py-2.5 text-sm font-semibold text-[#2E3A4D] transition hover:bg-[#F4F2EC] disabled:opacity-50"
                   title="Refresh gallery photos"
                 >
                   <RefreshCw size={16} className={loadingGallery ? "animate-spin" : ""} />
@@ -1118,7 +1111,7 @@ export default function AdminDashboardPage() {
 
                 <button
                   onClick={() => setShowAddPhoto(!showAddPhoto)}
-                  className="inline-flex items-center gap-2 rounded-xl bg-yellow-400 px-4 py-2.5 text-sm font-bold text-slate-950 shadow-lg transition hover:bg-yellow-500"
+                  className="inline-flex items-center gap-2 bg-[#C89B3C] px-4 py-2.5 text-sm font-bold text-[#0F2747] shadow-lg transition hover:bg-[#E4C06A]"
                 >
                   <Plus size={18} />
                   {showAddPhoto ? "Close Form" : "Add / Upload Photo"}
@@ -1130,23 +1123,23 @@ export default function AdminDashboardPage() {
             {showAddPhoto && (
               <form
                 onSubmit={handleAddPhoto}
-                className="rounded-2xl border border-yellow-400/30 bg-slate-900 p-6 space-y-5 shadow-xl"
+                className="border-t-4 border-[#C89B3C] bg-white p-6 space-y-5 shadow-xl"
               >
-                <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                  <h3 className="text-base font-bold text-white flex items-center gap-2">
-                    <FileImage size={18} className="text-yellow-400" />
+                <div className="flex items-center justify-between border-b border-[#E3DED2] pb-3">
+                  <h3 className="text-base font-black uppercase tracking-tight text-[#0F2747] flex items-center gap-2">
+                    <FileImage size={18} className="text-[#A87B22]" />
                     Upload / Add New Picture
                   </h3>
 
                   {/* Toggle Upload Mode */}
-                  <div className="flex items-center gap-1 rounded-xl bg-slate-950 p-1 border border-slate-800 text-xs">
+                  <div className="flex items-center gap-1 bg-[#F4F2EC] p-1 border border-[#E3DED2] text-xs">
                     <button
                       type="button"
                       onClick={() => setUploadMode("file")}
-                      className={`px-3 py-1 rounded-lg font-bold transition ${
+                      className={`px-3 py-1 font-bold transition ${
                         uploadMode === "file"
-                          ? "bg-yellow-400 text-slate-950"
-                          : "text-slate-400 hover:text-white"
+                          ? "bg-[#0F2747] text-white"
+                          : "text-[#5C6573] hover:text-[#0F2747]"
                       }`}
                     >
                       File Upload
@@ -1154,10 +1147,10 @@ export default function AdminDashboardPage() {
                     <button
                       type="button"
                       onClick={() => setUploadMode("url")}
-                      className={`px-3 py-1 rounded-lg font-bold transition ${
+                      className={`px-3 py-1 font-bold transition ${
                         uploadMode === "url"
-                          ? "bg-yellow-400 text-slate-950"
-                          : "text-slate-400 hover:text-white"
+                          ? "bg-[#0F2747] text-white"
+                          : "text-[#5C6573] hover:text-[#0F2747]"
                       }`}
                     >
                       External URL
@@ -1167,7 +1160,7 @@ export default function AdminDashboardPage() {
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-300">
+                    <label className="mb-1 block text-xs font-semibold text-[#2E3A4D]">
                       Photo Title / Caption *
                     </label>
                     <input
@@ -1176,18 +1169,18 @@ export default function AdminDashboardPage() {
                       placeholder="e.g. Sports Day Opening Ceremony"
                       value={photoTitle}
                       onChange={(e) => setPhotoTitle(e.target.value)}
-                      className="w-full rounded-xl border border-slate-700 bg-slate-950 p-2.5 text-sm text-white outline-none focus:border-yellow-400"
+                      className="w-full border border-[#D9D3C4] bg-white p-2.5 text-sm text-[#0F2747] outline-none focus:border-[#0F2747]"
                     />
                   </div>
 
                   <div>
-                    <label className="mb-1 block text-xs font-semibold text-slate-300">
+                    <label className="mb-1 block text-xs font-semibold text-[#2E3A4D]">
                       Gallery Category *
                     </label>
                     <select
                       value={photoCategory}
                       onChange={(e) => setPhotoCategory(e.target.value)}
-                      className="w-full rounded-xl border border-slate-700 bg-slate-950 p-2.5 text-sm text-white outline-none focus:border-yellow-400"
+                      className="w-full border border-[#D9D3C4] bg-white p-2.5 text-sm text-[#0F2747] outline-none focus:border-[#0F2747]"
                     >
                       <option value="Annual Function">Annual Function</option>
                       <option value="Assembly">Assembly</option>
@@ -1202,7 +1195,7 @@ export default function AdminDashboardPage() {
 
                   {uploadMode === "file" ? (
                     <div className="sm:col-span-2">
-                      <label className="mb-1 block text-xs font-semibold text-slate-300">
+                      <label className="mb-1 block text-xs font-semibold text-[#2E3A4D]">
                         Choose Image File (JPG, PNG, WebP) *
                       </label>
                       <input
@@ -1210,12 +1203,12 @@ export default function AdminDashboardPage() {
                         accept="image/*"
                         required={uploadMode === "file"}
                         onChange={(e) => setPhotoFile(e.target.files?.[0] || null)}
-                        className="w-full cursor-pointer rounded-xl border border-slate-700 bg-slate-950 p-2.5 text-sm text-slate-300 file:mr-4 file:rounded-lg file:border-0 file:bg-yellow-400 file:px-3 file:py-1 file:text-xs file:font-bold file:text-slate-950 hover:file:bg-yellow-500"
+                        className="w-full cursor-pointer border border-[#D9D3C4] bg-white p-2.5 text-sm text-[#2E3A4D] file:mr-4 file: file:border-0 file:bg-[#0F2747] file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-white hover:file:bg-[#17365F]"
                       />
                     </div>
                   ) : (
                     <div className="sm:col-span-2">
-                      <label className="mb-1 block text-xs font-semibold text-slate-300">
+                      <label className="mb-1 block text-xs font-semibold text-[#2E3A4D]">
                         Direct Image Web URL *
                       </label>
                       <input
@@ -1224,7 +1217,7 @@ export default function AdminDashboardPage() {
                         placeholder="https://images.unsplash.com/... or https://..."
                         value={photoUrlInput}
                         onChange={(e) => setPhotoUrlInput(e.target.value)}
-                        className="w-full rounded-xl border border-slate-700 bg-slate-950 p-2.5 text-sm text-white outline-none focus:border-yellow-400"
+                        className="w-full border border-[#D9D3C4] bg-white p-2.5 text-sm text-[#0F2747] outline-none focus:border-[#0F2747]"
                       />
                     </div>
                   )}
@@ -1234,14 +1227,14 @@ export default function AdminDashboardPage() {
                   <button
                     type="button"
                     onClick={() => setShowAddPhoto(false)}
-                    className="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2 text-sm font-semibold text-slate-300 hover:bg-slate-700"
+                    className="border border-[#D9D3C4] bg-white px-4 py-2 text-sm font-semibold text-[#2E3A4D] hover:bg-[#F4F2EC]"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={uploadingPhoto}
-                    className="inline-flex items-center gap-2 rounded-xl bg-yellow-400 px-5 py-2 text-sm font-bold text-slate-950 shadow hover:bg-yellow-500 disabled:opacity-50"
+                    className="inline-flex items-center gap-2 bg-[#C89B3C] px-5 py-2 text-sm font-bold text-[#0F2747] shadow hover:bg-[#E4C06A] disabled:opacity-50"
                   >
                     <Upload size={16} />
                     {uploadingPhoto ? "Uploading Photo..." : "Save to Gallery"}
@@ -1251,13 +1244,13 @@ export default function AdminDashboardPage() {
             )}
 
             {/* Category Filter & Photo Count Bar */}
-            <div className="flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900 p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 border border-[#E3DED2] bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-semibold text-slate-400">Category Filter:</span>
+                <span className="text-xs font-semibold text-[#5C6573]">Category Filter:</span>
                 <select
                   value={galleryCategoryFilter}
                   onChange={(e) => setGalleryCategoryFilter(e.target.value)}
-                  className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm text-slate-200 outline-none focus:border-yellow-400"
+                  className="border border-[#D9D3C4] bg-white px-3 py-1.5 text-sm text-[#1C2430] outline-none focus:border-[#0F2747]"
                 >
                   <option value="ALL">All Categories ({galleryPhotos.length})</option>
                   <option value="Annual Function">Annual Function</option>
@@ -1271,7 +1264,7 @@ export default function AdminDashboardPage() {
                 </select>
               </div>
 
-              <p className="text-xs text-slate-400 font-medium">
+              <p className="text-xs text-[#5C6573] font-medium">
                 Showing {filteredGalleryPhotos.length} uploaded photo(s)
               </p>
             </div>
@@ -1279,10 +1272,10 @@ export default function AdminDashboardPage() {
             {/* Photos Grid */}
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {filteredGalleryPhotos.length === 0 ? (
-                <div className="col-span-full rounded-2xl border border-slate-800 bg-slate-900 py-12 text-center text-slate-500">
+                <div className="col-span-full border border-[#E3DED2] bg-white py-12 text-center text-[#7A828E]">
                   <ImageIcon size={40} className="mx-auto mb-3 opacity-40" />
                   <p className="text-sm font-semibold">No uploaded pictures found in this category.</p>
-                  <p className="text-xs mt-1 text-slate-600">
+                  <p className="text-xs mt-1 text-[#7A828E]">
                     Click &quot;Add / Upload Photo&quot; above to add your first picture.
                   </p>
                 </div>
@@ -1290,17 +1283,17 @@ export default function AdminDashboardPage() {
                 filteredGalleryPhotos.map((photo) => (
                   <div
                     key={photo.id}
-                    className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 shadow-md transition hover:border-slate-700"
+                    className="group relative flex flex-col justify-between overflow-hidden border border-[#E3DED2] bg-white shadow-md transition hover:border-[#C89B3C]"
                   >
                     {/* Image Box */}
-                    <div className="relative aspect-video w-full overflow-hidden bg-slate-950">
+                    <div className="relative aspect-video w-full overflow-hidden bg-[#F4F2EC]">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={photo.src}
                         alt={photo.title}
                         className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                       />
-                      <span className="absolute top-2 left-2 rounded-full bg-slate-950/80 px-2.5 py-0.5 text-[10px] font-bold text-yellow-400 border border-slate-700/60 backdrop-blur-md">
+                      <span className="absolute top-2 left-2 bg-[#0F2747]/90 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#E4C06A]">
                         {photo.category}
                       </span>
 
@@ -1308,7 +1301,7 @@ export default function AdminDashboardPage() {
                         onClick={() => {
                           if (photo.id) handleDeletePhoto(photo.id, photo.storage_path);
                         }}
-                        className="absolute top-2 right-2 rounded-lg bg-red-950/80 p-2 text-red-400 border border-red-500/30 opacity-80 backdrop-blur-md transition hover:bg-red-600 hover:text-white hover:opacity-100"
+                        className="absolute top-2 right-2 bg-white/90 p-2 text-red-700 opacity-90 transition hover:bg-red-600 hover:!text-white hover:opacity-100"
                         title="Delete picture"
                       >
                         <Trash2 size={15} />
@@ -1317,8 +1310,8 @@ export default function AdminDashboardPage() {
 
                     {/* Footer Info */}
                     <div className="p-3.5">
-                      <h4 className="text-sm font-bold text-white line-clamp-1">{photo.title}</h4>
-                      <div className="mt-1 flex items-center justify-between text-[11px] text-slate-400">
+                      <h4 className="text-sm font-bold text-[#0F2747] line-clamp-1">{photo.title}</h4>
+                      <div className="mt-1 flex items-center justify-between text-[11px] text-[#5C6573]">
                         <span>
                           {photo.created_at
                             ? new Date(photo.created_at).toLocaleDateString()
@@ -1328,7 +1321,7 @@ export default function AdminDashboardPage() {
                           href={photo.src}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 text-yellow-400 hover:underline"
+                          className="inline-flex items-center gap-1 text-[#A87B22] hover:underline"
                         >
                           View Full <ExternalLink size={10} />
                         </a>
@@ -1344,18 +1337,18 @@ export default function AdminDashboardPage() {
         {/* TAB 4: DATABASE SETUP & SQL HELPER */}
         {activeTab === "database" && (
           <div className="space-y-6">
-            <div className="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+            <div className="border border-[#E3DED2] bg-white p-6">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <h2 className="text-xl font-bold text-white">Supabase SQL Schema & Setup</h2>
-                  <p className="mt-1 text-xs text-slate-400">
+                  <h2 className="text-2xl font-black uppercase tracking-tight text-[#0F2747]">Supabase SQL Schema & Setup</h2>
+                  <p className="mt-1 text-xs text-[#5C6573]">
                     To enable database persistence, run this SQL script in your Supabase SQL Editor.
                   </p>
                 </div>
 
                 <button
                   onClick={handleCopySql}
-                  className="inline-flex items-center gap-2 rounded-xl bg-yellow-400 px-4 py-2.5 text-sm font-bold text-slate-950 shadow transition hover:bg-yellow-500"
+                  className="inline-flex items-center gap-2 bg-[#C89B3C] px-4 py-2.5 text-sm font-bold text-[#0F2747] shadow transition hover:bg-[#E4C06A]"
                 >
                   {copiedSql ? <Check size={18} /> : <Copy size={18} />}
                   {copiedSql ? "Copied SQL to Clipboard!" : "Copy SQL Script"}
@@ -1364,44 +1357,44 @@ export default function AdminDashboardPage() {
 
               {/* Instructions Steps */}
               <div className="mt-6 grid gap-4 sm:grid-cols-3">
-                <div className="rounded-xl border border-slate-800 bg-slate-950 p-4">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-yellow-400 text-xs font-black text-slate-950 mb-2">
+                <div className="border border-[#E3DED2] bg-[#F4F2EC] p-4">
+                  <span className="flex h-7 w-7 items-center justify-center bg-[#0F2747] text-xs font-black text-[#E4C06A] mb-2">
                     1
                   </span>
-                  <h4 className="text-sm font-bold text-white">Open Supabase Dashboard</h4>
-                  <p className="mt-1 text-xs text-slate-400">
+                  <h4 className="text-sm font-bold text-[#0F2747]">Open Supabase Dashboard</h4>
+                  <p className="mt-1 text-xs text-[#5C6573]">
                     Go to your Supabase project (e.g. <code>myjcflntkayqzvfrvvta</code>) &amp; click <strong>SQL Editor</strong>.
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-slate-800 bg-slate-950 p-4">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-yellow-400 text-xs font-black text-slate-950 mb-2">
+                <div className="border border-[#E3DED2] bg-[#F4F2EC] p-4">
+                  <span className="flex h-7 w-7 items-center justify-center bg-[#0F2747] text-xs font-black text-[#E4C06A] mb-2">
                     2
                   </span>
-                  <h4 className="text-sm font-bold text-white">Paste and Click Run</h4>
-                  <p className="mt-1 text-xs text-slate-400">
+                  <h4 className="text-sm font-bold text-[#0F2747]">Paste and Click Run</h4>
+                  <p className="mt-1 text-xs text-[#5C6573]">
                     Paste the SQL script below into a new query and click the <strong>Run</strong> button.
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-slate-800 bg-slate-950 p-4">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-yellow-400 text-xs font-black text-slate-950 mb-2">
+                <div className="border border-[#E3DED2] bg-[#F4F2EC] p-4">
+                  <span className="flex h-7 w-7 items-center justify-center bg-[#0F2747] text-xs font-black text-[#E4C06A] mb-2">
                     3
                   </span>
-                  <h4 className="text-sm font-bold text-white">All Set!</h4>
-                  <p className="mt-1 text-xs text-slate-400">
+                  <h4 className="text-sm font-bold text-[#0F2747]">All Set!</h4>
+                  <p className="mt-1 text-xs text-[#5C6573]">
                     All website submissions and announcements will immediately sync in real-time.
                   </p>
                 </div>
               </div>
 
               {/* SQL Code Preview */}
-              <div className="mt-6 rounded-xl border border-slate-800 bg-slate-950 p-4">
-                <div className="mb-2 flex items-center justify-between text-xs text-slate-400 font-mono">
+              <div className="mt-6 border-t-4 border-[#C89B3C] bg-[#0B1D36] p-4">
+                <div className="mb-2 flex items-center justify-between font-mono text-xs text-[#0F2747]/60">
                   <span>supabase_schema.sql</span>
                   <span>PostgreSQL / Supabase</span>
                 </div>
-                <pre className="max-h-96 overflow-y-auto text-xs text-yellow-300 font-mono leading-relaxed select-all">
+                <pre className="max-h-96 overflow-y-auto text-xs text-[#E4C06A] font-mono leading-relaxed select-all">
                   {SUPABASE_SQL_SCHEMA}
                 </pre>
               </div>

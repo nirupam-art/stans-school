@@ -3,7 +3,8 @@
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { LockKeyhole, Mail, ShieldCheck, ArrowLeft, Info } from "lucide-react";
+import Image from "next/image";
+import { LockKeyhole, Mail, ArrowLeft, Info } from "lucide-react";
 
 import { supabase } from "@/lib/supabase";
 
@@ -69,132 +70,97 @@ export default function AdminLoginPage() {
 
   if (checkingExistingSession) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-slate-950 px-4">
+      <main className="flex min-h-screen items-center justify-center bg-[#0F2747] px-4">
         <div className="flex flex-col items-center gap-3">
-          <div className="h-10 w-10 animate-spin rounded-full border-4 border-yellow-400 border-t-transparent"></div>
-          <p className="text-xs font-semibold text-slate-400">Loading Portal...</p>
+          <div className="h-10 w-10 animate-spin border-4 border-[#C89B3C] border-t-transparent" role="status" aria-label="Loading" />
+          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-white/60">Loading portal…</p>
         </div>
       </main>
     );
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-slate-950 via-slate-900 to-yellow-950 px-4 py-12">
-      <div className="w-full max-w-md">
-        {/* Top Back Link */}
-        <div className="mb-6">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-xs font-bold text-slate-400 transition hover:text-yellow-400"
-          >
-            <ArrowLeft size={16} /> Back to Website
-          </Link>
-        </div>
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#0F2747] px-4 py-12">
+      <div aria-hidden="true" className="absolute inset-0">
+        <Image src="/home/assembly-wide.jpg" alt="" fill sizes="100vw" className="object-cover opacity-20" preload />
+      </div>
+      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-[#0F2747]/70 via-[#0F2747]/85 to-[#0B1D36]" />
 
-        {/* Logo / Icon */}
-        <div className="mb-8 text-center">
-          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl bg-yellow-400 shadow-2xl">
-            <ShieldCheck className="text-slate-900" size={40} />
-          </div>
+      <div className="relative w-full max-w-md">
+        <Link href="/" className="mb-8 inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-white/70 transition hover:text-[#E4C06A]">
+          <ArrowLeft size={16} /> Back to Website
+        </Link>
 
-          <h1 className="mt-6 text-3xl font-black text-white">
-            St. An&apos;s Admin
+        <div className="mb-8 flex flex-col items-center text-center">
+          <Image src="/crest.png" alt="St. An's School crest" width={520} height={495} className="h-auto w-28 drop-shadow-[0_10px_24px_rgba(0,0,0,0.45)]" />
+          <h1 className="mt-5 text-3xl font-black uppercase tracking-tight text-white">
+            St. An&apos;s <span className="text-[#E4C06A]">Admin</span>
           </h1>
-
-          <p className="mt-2 text-gray-300">
-            School Website &amp; Admissions Portal
-          </p>
+          <div className="mt-3 h-[4px] w-16 bg-[#C89B3C]" />
+          <p className="mt-3 text-sm text-white/75">School Website &amp; Admissions Portal</p>
         </div>
 
-        {/* Login Card */}
-        <div className="rounded-3xl border border-white/10 bg-white p-7 shadow-2xl sm:p-9">
-          <div className="mb-7">
-            <h2 className="text-2xl font-black text-gray-900">
-              Admin Sign In
-            </h2>
+        <div className="border-t-[6px] border-[#C89B3C] bg-white p-7 shadow-[0_30px_80px_rgba(0,0,0,0.4)] sm:p-9">
+          <h2 className="text-2xl font-black uppercase tracking-tight text-[#0F2747]">Admin Sign In</h2>
+          <p className="mt-2 text-sm text-[#5C6573]">Sign in with your admin account to manage admissions, notices and the gallery.</p>
 
-            <p className="mt-2 text-sm text-gray-500">
-              Sign in with your Supabase admin account to manage admissions and notices.
-            </p>
-          </div>
-
-          <form onSubmit={handleLogin} className="space-y-5">
-            {/* Email */}
+          <form onSubmit={handleLogin} className="mt-7 space-y-5">
             <div>
-              <label
-                htmlFor="email"
-                className="mb-2 block text-sm font-bold text-gray-700"
-              >
+              <label htmlFor="email" className="mb-2 block text-xs font-extrabold uppercase tracking-wider text-[#0F2747]">
                 Email Address
               </label>
-
               <div className="relative">
-                <Mail
-                  size={19}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
-                />
-
+                <Mail size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#7A828E]" aria-hidden="true" />
                 <input
                   id="email"
                   type="email"
                   required
+                  autoComplete="username"
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
                   placeholder="admin@school.com"
-                  className="w-full rounded-2xl border border-gray-200 bg-gray-50 py-3.5 pl-11 pr-4 text-gray-900 outline-none transition focus:border-yellow-500 focus:bg-white focus:ring-2 focus:ring-yellow-100"
+                  className="h-14 w-full border-2 border-[#D9D3C4] bg-white pl-11 pr-4 text-[#1C2430] outline-none transition focus:border-[#0F2747]"
                 />
               </div>
             </div>
 
-            {/* Password */}
             <div>
-              <label
-                htmlFor="password"
-                className="mb-2 block text-sm font-bold text-gray-700"
-              >
+              <label htmlFor="password" className="mb-2 block text-xs font-extrabold uppercase tracking-wider text-[#0F2747]">
                 Password
               </label>
-
               <div className="relative">
-                <LockKeyhole
-                  size={19}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
-                />
-
+                <LockKeyhole size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#7A828E]" aria-hidden="true" />
                 <input
                   id="password"
                   type="password"
                   required
+                  autoComplete="current-password"
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
                   placeholder="••••••••"
-                  className="w-full rounded-2xl border border-gray-200 bg-gray-50 py-3.5 pl-11 pr-4 text-gray-900 outline-none transition focus:border-yellow-500 focus:bg-white focus:ring-2 focus:ring-yellow-100"
+                  className="h-14 w-full border-2 border-[#D9D3C4] bg-white pl-11 pr-4 text-[#1C2430] outline-none transition focus:border-[#0F2747]"
                 />
               </div>
             </div>
 
-            {/* Error */}
             {error && (
-              <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700 flex items-start gap-2">
-                <Info size={18} className="shrink-0 mt-0.5" />
+              <div role="alert" className="flex items-start gap-2 border-l-4 border-red-600 bg-red-50 px-4 py-3 text-sm font-medium text-red-800">
+                <Info size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
                 <span>{error}</span>
               </div>
             )}
 
-            {/* Button */}
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-2xl bg-yellow-400 px-6 py-4 font-black text-slate-900 shadow-lg transition hover:bg-yellow-500 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60"
+              className="h-14 w-full bg-[#0F2747] text-sm font-extrabold uppercase tracking-wider text-white transition-colors hover:bg-[#17365F] disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {loading ? "Signing In..." : "Sign In to Admin"}
+              {loading ? "Signing In…" : "Sign In to Admin"}
             </button>
           </form>
         </div>
 
-        <p className="mt-6 text-center text-xs text-gray-400">
-          Powered by St. An&apos;s School &amp; Supabase Cloud Database.
-        </p>
+        <p className="mt-6 text-center text-xs text-white/50">St. An&apos;s Secondary School, Jalore · Admin access only</p>
       </div>
     </main>
   );
