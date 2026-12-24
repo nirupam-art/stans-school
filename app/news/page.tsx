@@ -4,7 +4,6 @@ import { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Bell,
   Calendar,
   Search,
   ArrowRight,
@@ -13,66 +12,13 @@ import {
   FileText,
   Tag,
 } from "lucide-react";
-import Navbar from "@/components/Navbar";
+import SiteHeader from "@/components/site/SiteHeader";
+import PageHero from "@/components/site/PageHero";
 import Footer from "@/components/Footer";
 import { getAnnouncements, AnnouncementRecord } from "@/lib/supabase";
+import { sampleNews } from "@/lib/sampleNews";
 
-const defaultSampleNews: AnnouncementRecord[] = [
-  {
-    id: "sample-1",
-    title: "Rakshabandhan Celebration & Holiday Notice",
-    date: "August 2026",
-    tag: "Holiday",
-    description:
-      "St. An's Secondary School will remain closed on account of Rakshabandhan. We wish all our students, parents, and staff a happy and joyful Rakshabandhan!",
-    href: "",
-  },
-  {
-    id: "sample-2",
-    title: "Admissions Open for Academic Session 2026-27",
-    date: "June 2026",
-    tag: "Admissions",
-    description:
-      "Admissions are open for Nursery to Class X. Interested parents can fill out the online admission enquiry form or visit the school office on working days.",
-    href: "/admissions",
-  },
-  {
-    id: "sample-3",
-    title: "Class X Board Examination Registration Forms",
-    date: "Important Notice",
-    tag: "Board Forms",
-    description:
-      "All Class X students are required to verify their registration details for the upcoming board examinations. Please contact your class teacher for signature verification.",
-    href: "/contact",
-  },
-  {
-    id: "sample-4",
-    title: "Summer Vacation Notification & Homework Schedule",
-    date: "May 2026",
-    tag: "Holiday",
-    description:
-      "St. An's Secondary School will remain closed for summer vacation as per the academic calendar. Summer holiday homework has been uploaded on the portal.",
-    href: "",
-  },
-  {
-    id: "sample-5",
-    title: "Annual Sports Meet & Inter-House Competitions",
-    date: "February 2026",
-    tag: "Event",
-    description:
-      "Congratulations to all houses for outstanding participation in cricket, athletics, badminton, and indoor sports events.",
-    href: "/gallery",
-  },
-  {
-    id: "sample-6",
-    title: "Science Exhibition & Craft Fair 2026",
-    date: "January 2026",
-    tag: "Event",
-    description:
-      "Students from Class V to X showcased innovative working models in robotics, environmental science, and creative crafts.",
-    href: "/gallery",
-  },
-];
+const defaultSampleNews = sampleNews;
 
 export default function NewsPage() {
   const [newsItems, setNewsItems] = useState<AnnouncementRecord[]>(defaultSampleNews);
@@ -121,57 +67,43 @@ export default function NewsPage() {
 
   return (
     <>
-      <Navbar />
+      {/* No smooth-scroll wrapper here: the notice popup needs normal page scrolling. */}
+      <SiteHeader />
 
-      <main className="min-h-screen bg-slate-50 pt-24 pb-20 sm:pt-28">
-        {/* Header Hero Section */}
-        <section className="relative overflow-hidden bg-slate-900 py-16 text-white sm:py-20">
-          <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#f59e0b_1px,transparent_1px)] [background-size:16px_16px]"></div>
+      <main className="min-h-screen bg-[#F4F2EC] pb-24">
+        <PageHero
+          eyebrow="News"
+          title="News &"
+          highlight="Notices"
+          intro="Official school circulars, academic schedules, events, holidays and admissions notices from St. An's Secondary School."
+          image="/home/assembly-wide.jpg"
+        />
 
-          <div className="relative mx-auto max-w-7xl px-4 text-center sm:px-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-yellow-400/30 bg-yellow-400/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-yellow-400">
-              <Bell size={14} /> Official Bulletins
-            </div>
-
-            <h1 className="mt-4 text-4xl font-black tracking-tight sm:text-5xl md:text-6xl">
-              News &amp; Announcements
-            </h1>
-
-            <p className="mx-auto mt-4 max-w-2xl text-base text-slate-300 sm:text-lg">
-              Stay up-to-date with official school circulars, academic schedules, events, holidays, and admissions notices from St. An&apos;s Secondary School.
-            </p>
-          </div>
-        </section>
-
-        {/* Filter & Search Bar */}
-        <section className="mx-auto max-w-7xl px-4 pt-10 sm:px-6">
-          <div className="flex flex-col gap-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
-            {/* Search Input */}
-            <div className="relative flex-1">
-              <Search
-                size={18}
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
-              />
+        {/* Search & filter */}
+        <section className="mx-auto max-w-[1180px] px-5 pt-16">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+            <label className="relative block flex-1 lg:max-w-md">
+              <span className="sr-only">Search notices</span>
+              <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#5C6573]" aria-hidden="true" />
               <input
-                type="text"
-                placeholder="Search notices, events, or keywords..."
+                type="search"
+                placeholder="Search notices, events or keywords…"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-4 text-sm text-slate-900 outline-none transition focus:border-yellow-400 focus:bg-white focus:ring-2 focus:ring-yellow-100"
+                className="h-14 w-full border-2 border-[#D9D3C4] bg-white pl-11 pr-4 text-[#0F2747] outline-none transition focus:border-[#0F2747]"
               />
-            </div>
-
-            {/* Category Filter Pills */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0">
+            </label>
+            <div className="flex gap-2 overflow-x-auto pb-2 lg:pb-0" role="group" aria-label="Filter by category">
               {categories.map((category) => (
                 <button
                   key={category}
                   type="button"
+                  aria-pressed={selectedCategory === category}
                   onClick={() => setSelectedCategory(category)}
-                  className={`shrink-0 rounded-full px-4 py-2 text-xs font-bold transition ${
+                  className={`h-12 shrink-0 border-2 px-5 text-sm font-extrabold uppercase tracking-wider transition-colors ${
                     selectedCategory === category
-                      ? "bg-yellow-400 text-slate-950 shadow"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                      ? "border-[#0F2747] bg-[#0F2747] text-white"
+                      : "border-[#D9D3C4] bg-white text-[#0F2747] hover:border-[#C89B3C] hover:text-[#A87B22]"
                   }`}
                 >
                   {category}
@@ -181,83 +113,71 @@ export default function NewsPage() {
           </div>
         </section>
 
-        {/* News Cards Grid */}
-        <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+        {/* Notices */}
+        <section className="mx-auto max-w-[1180px] px-5 pt-10">
           {loading ? (
             <div className="flex justify-center py-20">
-              <div className="h-10 w-10 animate-spin rounded-full border-4 border-yellow-400 border-t-transparent"></div>
+              <div className="h-10 w-10 animate-spin border-4 border-[#C89B3C] border-t-transparent" role="status" aria-label="Loading notices" />
             </div>
           ) : filteredNews.length === 0 ? (
-            <div className="rounded-3xl border border-slate-200 bg-white py-16 text-center text-slate-500 shadow-sm">
-              <FileText size={44} className="mx-auto mb-3 text-slate-300" />
-              <h3 className="text-lg font-bold text-slate-800">No Bulletins Found</h3>
-              <p className="mt-1 text-sm text-slate-500">
-                Try searching for a different keyword or reset category filter.
-              </p>
+            <div className="bg-white py-16 text-center">
+              <FileText size={44} className="mx-auto mb-3 text-[#C89B3C]" aria-hidden="true" />
+              <h2 className="text-2xl font-black uppercase tracking-tight text-[#0F2747]">No notices found</h2>
+              <p className="mt-2 text-[#5C6573]">Try a different keyword or reset the category filter.</p>
               <button
+                type="button"
                 onClick={() => {
                   setSearchQuery("");
                   setSelectedCategory("All");
                 }}
-                className="mt-4 inline-flex items-center gap-2 rounded-full bg-slate-900 px-5 py-2 text-xs font-bold text-white transition hover:bg-slate-800"
+                className="mt-6 inline-flex h-12 items-center bg-[#0F2747] px-6 text-sm font-extrabold uppercase tracking-wider text-white transition-colors hover:bg-[#17365F]"
               >
                 Reset Search
               </button>
             </div>
           ) : (
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {filteredNews.map((item, index) => (
-                <motion.div
+                <motion.li
                   key={item.id || index}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: index * 0.05 }}
-                  onClick={() => setSelectedNotice(item)}
-                  className="group flex cursor-pointer flex-col justify-between rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-yellow-400/60 hover:shadow-xl"
+                  transition={{ duration: 0.45, delay: index * 0.05 }}
                 >
-                  <div>
-                    <div className="mb-4 flex items-center justify-between">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500">
-                        <Calendar size={14} className="text-yellow-600" />
+                  <button
+                    type="button"
+                    onClick={() => setSelectedNotice(item)}
+                    className="group flex h-full w-full flex-col border-t-[5px] border-[#C89B3C] bg-white p-7 text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(15,39,71,0.12)]"
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#5C6573]">
+                        <Calendar size={15} className="text-[#A87B22]" aria-hidden="true" />
                         {item.date}
                       </span>
-
                       {item.tag && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-yellow-400/20 px-3 py-1 text-xs font-bold text-yellow-900 border border-yellow-400/30">
-                          <Tag size={11} /> {item.tag}
+                        <span className="inline-flex items-center gap-1 bg-[#0F2747] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#E4C06A]">
+                          <Tag size={11} aria-hidden="true" /> {item.tag}
                         </span>
                       )}
                     </div>
-
-                    <h2 className="text-xl font-bold leading-snug text-slate-900 transition group-hover:text-yellow-600">
+                    <h2 className="mt-5 text-xl font-black uppercase leading-tight tracking-tight text-[#0F2747] group-hover:text-[#A87B22]">
                       {item.title}
                     </h2>
-
-                    {item.description && (
-                      <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-slate-600">
-                        {item.description}
-                      </p>
-                    )}
-                  </div>
-
-                  <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4 text-xs font-bold text-slate-900">
-                    <span className="inline-flex items-center gap-1 transition group-hover:text-yellow-600">
-                      Read Full Notice <ArrowRight size={14} className="transition group-hover:translate-x-1" />
-                    </span>
-
-                    {item.href && item.href !== "/news" && (
-                      <span className="text-slate-400 group-hover:text-slate-600">
-                        <ExternalLink size={14} />
+                    {item.description && <p className="mt-3 line-clamp-3 leading-relaxed text-[#2E3A4D]">{item.description}</p>}
+                    <span className="mt-auto flex items-center justify-between pt-6 text-sm font-extrabold uppercase tracking-wider text-[#0F2747]">
+                      <span className="inline-flex items-center gap-2">
+                        Read Notice <ArrowRight size={15} className="transition group-hover:translate-x-1" aria-hidden="true" />
                       </span>
-                    )}
-                  </div>
-                </motion.div>
+                      {item.href && item.href !== "/news" && <ExternalLink size={15} className="text-[#5C6573]" aria-hidden="true" />}
+                    </span>
+                  </button>
+                </motion.li>
               ))}
-            </div>
+            </ul>
           )}
         </section>
 
-        {/* Modal Detail Popup */}
+        {/* Notice popup */}
         <AnimatePresence>
           {selectedNotice && (
             <motion.div
@@ -265,58 +185,55 @@ export default function NewsPage() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSelectedNotice(null)}
-              className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm"
+              className="fixed inset-0 z-[70] flex items-center justify-center bg-[#0B1D36]/80 p-4 backdrop-blur-sm"
             >
               <motion.div
-                initial={{ scale: 0.95, opacity: 0 }}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="notice-title"
+                initial={{ scale: 0.96, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.95, opacity: 0 }}
+                exit={{ scale: 0.96, opacity: 0 }}
                 onClick={(e) => e.stopPropagation()}
-                className="relative w-full max-w-xl rounded-3xl border border-slate-200 bg-white p-7 shadow-2xl sm:p-8"
+                className="relative w-full max-w-xl border-t-[6px] border-[#C89B3C] bg-white p-7 sm:p-9"
               >
                 <button
                   type="button"
                   onClick={() => setSelectedNotice(null)}
-                  className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition hover:bg-slate-200 hover:text-slate-900"
+                  aria-label="Close notice"
+                  className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center text-[#0F2747] transition hover:bg-[#F4F2EC]"
                 >
-                  <X size={18} />
+                  <X size={20} />
                 </button>
-
-                <div className="mb-4 flex items-center gap-3">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500">
-                    <Calendar size={14} className="text-yellow-600" />
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#5C6573]">
+                    <Calendar size={15} className="text-[#A87B22]" aria-hidden="true" />
                     {selectedNotice.date}
                   </span>
-
                   {selectedNotice.tag && (
-                    <span className="rounded-full bg-yellow-400/20 px-3 py-1 text-xs font-bold text-yellow-900 border border-yellow-400/30">
-                      {selectedNotice.tag}
-                    </span>
+                    <span className="bg-[#0F2747] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#E4C06A]">{selectedNotice.tag}</span>
                   )}
                 </div>
-
-                <h2 className="text-2xl font-black leading-tight text-slate-900">
+                <h2 id="notice-title" className="mt-4 pr-10 text-2xl font-black uppercase leading-tight tracking-tight text-[#0F2747]">
                   {selectedNotice.title}
                 </h2>
-
-                <div className="mt-5 max-h-72 overflow-y-auto pr-2 text-sm leading-relaxed text-slate-700">
-                  {selectedNotice.description || "No further details provided for this bulletin."}
+                <div className="mt-5 max-h-72 overflow-y-auto pr-2 leading-relaxed text-[#2E3A4D]">
+                  {selectedNotice.description || "No further details provided for this notice."}
                 </div>
-
-                <div className="mt-8 flex items-center justify-between border-t border-slate-100 pt-5">
+                <div className="mt-8 flex items-center justify-between gap-3 border-t border-[#E3DED2] pt-6">
                   <button
+                    type="button"
                     onClick={() => setSelectedNotice(null)}
-                    className="rounded-full border border-slate-200 bg-slate-100 px-5 py-2.5 text-xs font-bold text-slate-700 transition hover:bg-slate-200"
+                    className="h-12 border-2 border-[#0F2747] px-6 text-sm font-extrabold uppercase tracking-wider text-[#0F2747] transition-colors hover:bg-[#0F2747] hover:text-white"
                   >
                     Close
                   </button>
-
                   {selectedNotice.href && (
                     <Link
                       href={selectedNotice.href}
-                      className="inline-flex items-center gap-2 rounded-full bg-yellow-400 px-6 py-2.5 text-xs font-black text-slate-950 shadow transition hover:bg-yellow-500"
+                      className="inline-flex h-12 items-center gap-2 bg-[#C89B3C] px-6 text-sm font-extrabold uppercase tracking-wider text-[#0F2747] transition-colors hover:bg-[#E4C06A]"
                     >
-                      Action Link <ArrowRight size={14} />
+                      Open Link <ArrowRight size={15} aria-hidden="true" />
                     </Link>
                   )}
                 </div>

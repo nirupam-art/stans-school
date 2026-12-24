@@ -1,79 +1,68 @@
-export const facilities = [
+import { MonitorSmartphone, FlaskConical, Laptop, Library, Trophy, ShieldCheck, type LucideIcon } from "lucide-react";
+
+export type Facility = {
+  id: string;
+  title: string;
+  icon: LucideIcon;
+  /** Real school photo. Leave out until one is available: the section then shows a navy icon panel. */
+  image?: string;
+  imageAlt?: string;
+  description: string;
+  features: string[];
+};
+
+export const facilities: Facility[] = [
   {
+    id: "academics",
     title: "Smart Classrooms",
-    image: "https://picsum.photos/900/600?random=1",
+    icon: MonitorSmartphone,
+    image: "/hero-images/student1.jpg",
+    imageAlt: "Students gathered around a computer with the principal",
     description:
       "Our classrooms are equipped with modern teaching aids that make learning interactive, engaging, and enjoyable for every student.",
-    features: [
-      "Digital Learning",
-      "Projector Enabled",
-      "Comfortable Seating",
-      "Interactive Teaching",
-    ],
+    features: ["Digital Learning", "Projector Enabled", "Comfortable Seating", "Interactive Teaching"],
   },
-
   {
+    id: "science",
     title: "Science Laboratory",
-    image: "https://picsum.photos/900/600?random=2",
+    icon: FlaskConical,
     description:
       "Students perform practical experiments in Physics, Chemistry, and Biology under expert supervision following the RBSE curriculum.",
-    features: [
-      "Physics Lab",
-      "Chemistry Lab",
-      "Biology Lab",
-      "Hands-on Experiments",
-    ],
+    features: ["Physics Lab", "Chemistry Lab", "Biology Lab", "Hands-on Experiments"],
   },
-
   {
+    id: "computer",
     title: "Computer Laboratory",
-    image: "https://picsum.photos/900/600?random=3",
-    description:
-      "Modern computers with internet access help students develop digital skills and prepare for the future.",
-    features: [
-      "Latest Computers",
-      "Internet Access",
-      "Practical Sessions",
-      "Digital Literacy",
-    ],
+    icon: Laptop,
+    description: "Modern computers with internet access help students develop digital skills and prepare for the future.",
+    features: ["Latest Computers", "Internet Access", "Practical Sessions", "Digital Literacy"],
   },
-
   {
+    id: "library",
     title: "Library",
-    image: "https://picsum.photos/900/600?random=4",
+    icon: Library,
     description:
       "A peaceful library filled with academic books, reference materials, newspapers, and storybooks to develop reading habits.",
-    features: [
-      "Reference Books",
-      "Story Books",
-      "Reading Corner",
-      "Daily Newspapers",
-    ],
+    features: ["Reference Books", "Story Books", "Reading Corner", "Daily Newspapers"],
   },
-
   {
+    id: "sports",
     title: "Sports & Physical Education",
-    image: "https://picsum.photos/900/600?random=5",
+    icon: Trophy,
+    image: "/hero-images/student3.jpg",
+    imageAlt: "Two students holding up their trophies",
     description:
       "We encourage physical fitness through outdoor games, sports competitions, and regular physical education activities.",
-    features: [
-      "Outdoor Games",
-      "Annual Sports",
-      "Fitness Activities",
-      "Team Spirit",
-    ],
+    features: ["Outdoor Games", "Annual Sports", "Fitness Activities", "Team Spirit"],
   },
-
   {
+    id: "safety",
     title: "Safe & Secure Campus",
-    image: "https://picsum.photos/900/600?random=6",
+    icon: ShieldCheck,
+    image: "/home/assembly-wide.jpg",
+    imageAlt: "Students lined up on the school ground for morning assembly",
     description:
       "Student safety is our highest priority with a disciplined environment and secure campus infrastructure.",
-    features: [
-      "Safe Environment",
-      "Disciplined Campus",
-      "Student Monitoring",
-      "Clean Environment",
-    ],
+    features: ["Safe Environment", "Disciplined Campus", "Student Monitoring", "Clean Environment"],
   },
 ];

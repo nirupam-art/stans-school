@@ -24,7 +24,7 @@ body {
   padding: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-montserrat), Arial, Helvetica, sans-serif;
   overflow-x: hidden;
 }
 
@@ -121,5 +121,51 @@ img {
 ========================== */
 
 .input {
-  @apply w-full rounded-xl border border-gray-300 px-4 py-3 text-gray-800 outline-none transition focus:border-yellow-400 focus:ring-2 focus:ring-yellow-300;
+  @apply w-full border-2 border-[#D9D3C4] bg-white px-4 py-3 text-[#1C2430] outline-none transition focus:border-[#0F2747];
+}
+/* ==========================
+   HOMEPAGE (Option C) MOTION
+========================== */
+
+@keyframes kenburns {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Values ticker: always scrolls (slow, decorative), pauses on hover */
+.marquee-track {
+  animation: marquee 32s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Homepage news pop-up countdown (duration is set inline) */
+@keyframes news-countdown {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+.news-countdown {
+  animation-name: news-countdown;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
 }

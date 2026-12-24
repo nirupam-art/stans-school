@@ -1,219 +1,115 @@
-import Link from "next/link";
-import {
-  Download,
-  FileText,
-  Phone,
-  Mail,
-  ClipboardList,
-  Users,
-  CheckCircle,
-  ArrowLeft,
-} from "lucide-react";
-
+import { Download, FileText, Phone, Mail, ClipboardList, Users, CheckCircle } from "lucide-react";
+import SiteHeader from "@/components/site/SiteHeader";
+import PageHero from "@/components/site/PageHero";
+import SectionIntro from "@/components/site/SectionIntro";
+import Reveal from "@/components/site/Reveal";
+import ShieldIcon from "@/components/site/ShieldIcon";
+import Footer from "@/components/Footer";
 import AdmissionForm from "@/components/AdmissionForm";
+
+const steps = [
+  { icon: ClipboardList, title: "Submit Enquiry", body: "Fill the online admission enquiry form with student and parent details." },
+  { icon: Users, title: "School Contact", body: "Our admission team will contact parents for guidance and further details." },
+  { icon: CheckCircle, title: "Confirmation", body: "Visit the school, complete required formalities, and confirm the admission." },
+];
 
 export default function Admissions() {
   return (
-    <main className="bg-white">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-yellow-900 pt-36 pb-24 text-white">
-        <div className="absolute inset-0 bg-black/20" />
+    <>
+      {/* No smooth-scroll wrapper: the form and the #admission-form jump link work best with normal scrolling. */}
+      <SiteHeader />
+      <main className="overflow-x-hidden bg-[#F4F2EC]">
+        <PageHero
+          eyebrow="Admissions"
+          title="Begin Your Child's"
+          highlight="Journey"
+          intro="Admissions are open for 2026–27. St. An's Secondary School welcomes students from Play Group to Class X with a focus on academics, values, discipline and holistic development."
+          image="/hero-images/student2.jpg"
+        />
 
-        <div className="relative max-w-7xl mx-auto px-6 text-center">
-          {/* Back to Home Button */}
-          <Link
-            href="/"
-            className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-5 py-3 text-sm font-bold text-white backdrop-blur-md transition hover:bg-white hover:text-black"
-          >
-            <ArrowLeft size={18} />
-            Back to Home
-          </Link>
-
-          <br />
-
-          <span className="inline-block rounded-full bg-yellow-400 px-6 py-2 text-sm font-bold text-black shadow-lg">
-            Admissions Open 2026
-          </span>
-
-          <h1 className="mt-8 text-5xl md:text-7xl font-black leading-tight">
-            Begin Your Child&apos;s
-            <br />
-            <span className="text-yellow-400">Learning Journey</span>
-          </h1>
-
-          <p className="mt-6 max-w-3xl mx-auto text-lg md:text-xl text-gray-200 leading-8">
-            St. An&apos;s Secondary School welcomes students from Play Group to
-            Class X with a focus on academics, values, discipline, and holistic
-            development.
-          </p>
-
-          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-5">
-            <a
-              href="#admission-form"
-              className="rounded-full bg-yellow-400 px-9 py-4 font-bold text-black shadow-xl transition hover:bg-yellow-500 hover:scale-105"
-            >
-              Fill Admission Form
-            </a>
-
-            <a
-              href="/schoolbroucher.pdf"
-              download
-              className="inline-flex items-center gap-3 rounded-full border-2 border-white px-9 py-4 font-bold text-white transition hover:bg-white hover:text-black hover:scale-105"
-            >
-              <Download size={20} />
-              Download Brochure
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Admission Process */}
-      <section className="max-w-7xl mx-auto px-6 py-20">
-        <div className="text-center mb-14">
-          <p className="uppercase tracking-[5px] text-yellow-600 font-semibold">
-            Simple Process
-          </p>
-
-          <h2 className="mt-4 text-4xl md:text-5xl font-black text-gray-900">
-            Admission Process
-          </h2>
-
-          <p className="mt-5 max-w-2xl mx-auto text-gray-600 leading-7">
-            Complete the admission enquiry form and our school team will contact
-            you with the next steps.
-          </p>
+        {/* Quick actions */}
+        <div className="relative z-10 mx-auto -mt-10 flex max-w-[1180px] flex-col gap-3 px-5 sm:flex-row">
+          <a href="#admission-form" className="inline-flex h-16 items-center justify-center bg-[#C89B3C] px-10 text-sm font-extrabold uppercase tracking-wider text-[#0F2747] transition-colors hover:bg-[#E4C06A]">
+            Fill Admission Form
+          </a>
+          <a href="/schoolbroucher.pdf" download className="inline-flex h-16 items-center justify-center gap-3 bg-[#0F2747] px-10 text-sm font-extrabold uppercase tracking-wider text-white transition-colors hover:bg-[#17365F]">
+            <Download size={18} aria-hidden="true" /> Download Brochure
+          </a>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
-          <div className="rounded-3xl border border-gray-100 bg-white p-8 shadow-lg hover:shadow-2xl transition">
-            <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-yellow-100 text-yellow-600">
-              <ClipboardList size={32} />
-            </div>
-
-            <h3 className="text-2xl font-bold text-gray-900">
-              1. Submit Enquiry
-            </h3>
-
-            <p className="mt-4 text-gray-600 leading-7">
-              Fill the online admission enquiry form with student and parent
-              details.
-            </p>
+        {/* Process */}
+        <section className="px-5 py-24 md:py-28">
+          <div className="mx-auto max-w-[1180px]">
+            <SectionIntro
+              eyebrow="Simple Process"
+              title="Admission"
+              highlight="Process"
+              intro="Complete the admission enquiry form and our school team will contact you with the next steps."
+            />
+            <Reveal as="ul" className="mt-14 grid gap-6 md:grid-cols-3">
+              {steps.map((s, i) => (
+                <li key={s.title} className="relative bg-white p-8 md:p-10">
+                  <span aria-hidden="true" className="absolute right-6 top-4 text-7xl font-black text-[#F4F2EC]">{i + 1}</span>
+                  <div className="relative">
+                    <ShieldIcon icon={s.icon} />
+                    <p className="mt-6 text-sm font-extrabold uppercase tracking-wider text-[#A87B22]">Step {i + 1}</p>
+                    <h3 className="mt-1 text-2xl font-black uppercase tracking-tight text-[#0F2747]">{s.title}</h3>
+                    <p className="mt-3 leading-relaxed text-[#2E3A4D]">{s.body}</p>
+                  </div>
+                </li>
+              ))}
+            </Reveal>
           </div>
+        </section>
 
-          <div className="rounded-3xl border border-gray-100 bg-white p-8 shadow-lg hover:shadow-2xl transition">
-            <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-yellow-100 text-yellow-600">
-              <Users size={32} />
-            </div>
-
-            <h3 className="text-2xl font-bold text-gray-900">
-              2. School Contact
-            </h3>
-
-            <p className="mt-4 text-gray-600 leading-7">
-              Our admission team will contact parents for guidance and further
-              details.
-            </p>
-          </div>
-
-          <div className="rounded-3xl border border-gray-100 bg-white p-8 shadow-lg hover:shadow-2xl transition">
-            <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-yellow-100 text-yellow-600">
-              <CheckCircle size={32} />
-            </div>
-
-            <h3 className="text-2xl font-bold text-gray-900">
-              3. Confirmation
-            </h3>
-
-            <p className="mt-4 text-gray-600 leading-7">
-              Visit the school, complete required formalities, and confirm the
-              admission.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Brochure Download Section */}
-      <section className="bg-yellow-50 py-20">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="grid lg:grid-cols-2 gap-10 items-center rounded-[2rem] bg-white p-8 md:p-12 shadow-xl border border-yellow-100">
+        {/* Brochure */}
+        <section className="bg-[#0F2747] px-5 py-24">
+          <div className="mx-auto grid max-w-[1180px] items-center gap-12 lg:grid-cols-[1.2fr_1fr]">
             <div>
-              <p className="uppercase tracking-[5px] text-yellow-600 font-semibold">
-                School Brochure
-              </p>
-
-              <h2 className="mt-4 text-4xl font-black text-gray-900">
-                Download Admission Brochure
-              </h2>
-
-              <p className="mt-5 text-gray-600 leading-8">
-                Get complete information about St. An&apos;s Secondary School,
-                academics, infrastructure, safety, transport, hostel facilities,
-                and admission details in one brochure.
-              </p>
-
-              <div className="mt-8 flex flex-col sm:flex-row gap-4">
-                <a
-                  href="/schoolbroucher.pdf"
-                  download
-                  className="inline-flex items-center justify-center gap-3 rounded-full bg-yellow-500 px-8 py-4 font-bold text-black shadow-lg transition hover:bg-yellow-600 hover:scale-105"
-                >
-                  <Download size={20} />
-                  Download Brochure
+              <SectionIntro
+                dark
+                eyebrow="School Brochure"
+                title="Download The"
+                highlight="Brochure"
+                intro="Get complete information about St. An's Secondary School, academics, infrastructure, safety, transport, hostel facilities and admission details in one brochure."
+              />
+              <div className="mt-10 flex flex-wrap gap-4">
+                <a href="/schoolbroucher.pdf" download className="inline-flex h-14 items-center gap-3 bg-[#C89B3C] px-8 text-sm font-extrabold uppercase tracking-wider text-[#0F2747] transition-colors hover:bg-[#E4C06A]">
+                  <Download size={18} aria-hidden="true" /> Download
                 </a>
-
-                <a
-                  href="/schoolbroucher.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-3 rounded-full border border-gray-300 px-8 py-4 font-bold text-gray-800 transition hover:border-yellow-500 hover:text-yellow-600"
-                >
-                  <FileText size={20} />
-                  View Brochure
+                <a href="/schoolbroucher.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex h-14 items-center gap-3 border-2 border-white px-8 text-sm font-extrabold uppercase tracking-wider text-white transition-colors hover:bg-white hover:text-[#0F2747]">
+                  <FileText size={18} aria-hidden="true" /> View Brochure
                 </a>
               </div>
             </div>
-
-            <div className="rounded-3xl bg-slate-900 p-8 text-white shadow-2xl">
-              <FileText size={46} className="text-yellow-400" />
-
-              <h3 className="mt-6 text-3xl font-black">
-                St. An&apos;s School Brochure
-              </h3>
-
-              <p className="mt-4 text-gray-300 leading-7">
-                English Medium Co-Educational School
-                <br />
-                NCERT Curriculum
-                <br />
-                Play Group to Class X
-              </p>
-
-              <div className="mt-8 space-y-4 text-sm">
-                <a
-                  href="tel:+918003616345"
-                  className="flex items-center gap-3 text-gray-200 hover:text-yellow-400 transition"
-                >
-                  <Phone size={18} />
-                  +91 80036 16345
+            <div className="border-t-[6px] border-[#C89B3C] bg-white p-8 md:p-10">
+              <FileText size={44} className="text-[#A87B22]" aria-hidden="true" />
+              <h3 className="mt-5 text-3xl font-black uppercase leading-tight tracking-tight text-[#0F2747]">St. An&apos;s School Brochure</h3>
+              <ul className="mt-5 space-y-2 font-bold text-[#2E3A4D]">
+                {["English Medium Co-Educational School", "NCERT Curriculum", "Play Group to Class X"].map((t) => (
+                  <li key={t} className="flex items-center gap-3">
+                    <span aria-hidden="true" className="h-2.5 w-2.5 rotate-45 bg-[#C89B3C]" />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8 space-y-3 border-t border-[#E3DED2] pt-6">
+                <a href="tel:+918003616345" className="flex items-center gap-3 font-bold text-[#0F2747] hover:text-[#A87B22]">
+                  <Phone size={18} aria-hidden="true" /> +91 80036 16345
                 </a>
-
-                <a
-                  href="mailto:schoolstans@gmail.com"
-                  className="flex items-center gap-3 text-gray-200 hover:text-yellow-400 transition"
-                >
-                  <Mail size={18} />
-                  schoolstans@gmail.com
+                <a href="mailto:schoolstans@gmail.com" className="flex items-center gap-3 font-bold text-[#0F2747] hover:text-[#A87B22]">
+                  <Mail size={18} aria-hidden="true" /> schoolstans@gmail.com
                 </a>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Admission Form */}
-      <section id="admission-form" className="scroll-mt-28">
-        <AdmissionForm />
-      </section>
-    </main>
+        <section id="admission-form" className="scroll-mt-40">
+          <AdmissionForm />
+        </section>
+      </main>
+      <Footer />
+    </>
   );
 }

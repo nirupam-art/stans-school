@@ -58,7 +58,7 @@ export default function GalleryLightbox({
   return (
     <AnimatePresence>
       <motion.div
-        className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/95 px-4 py-6 backdrop-blur-lg sm:px-6"
+        className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#0B1D36]/95 px-4 py-6 backdrop-blur-lg sm:px-6"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
@@ -69,7 +69,7 @@ export default function GalleryLightbox({
           type="button"
           onClick={onClose}
           aria-label="Close gallery image"
-          className="absolute right-4 top-4 z-50 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-yellow-500 sm:right-8 sm:top-8 sm:h-12 sm:w-12"
+          className="absolute right-4 top-4 z-50 flex h-11 w-11 items-center justify-center bg-white/10 text-white transition hover:bg-[#C89B3C] hover:text-[#0F2747] sm:right-8 sm:top-8 sm:h-12 sm:w-12"
         >
           <X size={24} />
         </button>
@@ -79,7 +79,7 @@ export default function GalleryLightbox({
           href={image.src}
           download
           onClick={(e) => e.stopPropagation()}
-          className="absolute left-4 top-4 z-50 inline-flex h-11 items-center justify-center gap-2 rounded-full bg-yellow-400 px-4 text-sm font-bold text-black transition hover:bg-yellow-500 sm:left-8 sm:top-8 sm:h-12 sm:px-5"
+          className="absolute left-4 top-4 z-50 inline-flex h-11 items-center justify-center gap-2 bg-[#C89B3C] px-4 text-sm font-extrabold uppercase tracking-wider text-[#0F2747] transition hover:bg-[#C89B3C] hover:text-[#0F2747] sm:left-8 sm:top-8 sm:h-12 sm:px-5"
         >
           <Download size={18} />
           <span className="hidden sm:inline">Download Photo</span>
@@ -94,7 +94,7 @@ export default function GalleryLightbox({
             onPrev();
           }}
           aria-label="Previous image"
-          className="absolute bottom-6 left-1/2 z-50 flex h-12 w-12 -translate-x-[120%] items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-yellow-500 sm:left-8 sm:top-1/2 sm:bottom-auto sm:h-14 sm:w-14 sm:translate-x-0 sm:-translate-y-1/2"
+          className="absolute bottom-6 left-1/2 z-50 flex h-12 w-12 -translate-x-[120%] items-center justify-center bg-white/10 text-white transition hover:bg-[#C89B3C] hover:text-[#0F2747] sm:left-8 sm:top-1/2 sm:bottom-auto sm:h-14 sm:w-14 sm:translate-x-0 sm:-translate-y-1/2"
         >
           <ChevronLeft size={28} />
         </button>
@@ -107,7 +107,7 @@ export default function GalleryLightbox({
             onNext();
           }}
           aria-label="Next image"
-          className="absolute bottom-6 left-1/2 z-50 flex h-12 w-12 translate-x-[20%] items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-yellow-500 sm:left-auto sm:right-8 sm:top-1/2 sm:bottom-auto sm:h-14 sm:w-14 sm:translate-x-0 sm:-translate-y-1/2"
+          className="absolute bottom-6 left-1/2 z-50 flex h-12 w-12 translate-x-[20%] items-center justify-center bg-white/10 text-white transition hover:bg-[#C89B3C] hover:text-[#0F2747] sm:left-auto sm:right-8 sm:top-1/2 sm:bottom-auto sm:h-14 sm:w-14 sm:translate-x-0 sm:-translate-y-1/2"
         >
           <ChevronRight size={28} />
         </button>
@@ -122,7 +122,7 @@ export default function GalleryLightbox({
           onClick={(e) => e.stopPropagation()}
           className="w-full max-w-6xl"
         >
-          <div className="relative mx-auto h-[65vh] w-full overflow-hidden rounded-2xl bg-black shadow-2xl sm:h-[72vh] sm:rounded-3xl md:h-[78vh]">
+          <div className="relative mx-auto h-[65vh] w-full overflow-hidden bg-black shadow-2xl sm:h-[72vh] md:h-[78vh]">
             <Image
               src={image.src}
               alt="School gallery photo"

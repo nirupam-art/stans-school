@@ -1,63 +1,72 @@
-import Link from "next/link";
-
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
 import Footer from "@/components/Footer";
-import PrincipalMessage from "@/components/PrincipalMessage";
-import GalleryPreview from "@/components/GalleryPreview";
-import WhyChoose from "@/components/WhyChoose";
-import Achievements from "@/components/Achievements";
+import SiteHeader from "@/components/site/SiteHeader";
+import HomeHero from "@/components/home/HomeHero";
+import IntroSection from "@/components/home/IntroSection";
+import FeatureCollage, { type Feature } from "@/components/home/FeatureCollage";
+import AtAGlance from "@/components/home/AtAGlance";
+import ValuesMarquee from "@/components/home/ValuesMarquee";
+import ExploreCards from "@/components/home/ExploreCards";
+import MottoBand from "@/components/home/MottoBand";
+import AdmissionsCTA from "@/components/home/AdmissionsCTA";
+import SmoothScroll from "@/components/site/SmoothScroll";
+import NewsToast from "@/components/home/NewsToast";
+
+const features: Feature[] = [
+  {
+    title: "Academics",
+    subtitle: "Strong foundations, clear thinking",
+    body: "A focused RBSE curriculum, regular assessment and personal attention help every student build confidence and earn consistent board results.",
+    href: "/about",
+    images: [
+      { src: "/hero-images/student1.jpg", alt: "The principal working at his desk with four students", zoom: 1.08 },
+      { src: "/home/class-3.jpg", alt: "Class 3 students with their teachers", position: "50% 72%", zoom: 1.6 },
+      { src: "/home/primary-class.jpg", alt: "Primary students gathered outdoors for a class photo" },
+    ],
+  },
+  {
+    title: "Sports & Activities",
+    subtitle: "Confidence beyond the classroom",
+    body: "Games, athletics, competitions and celebrations teach students to take on challenges, work together and strive for excellence.",
+    href: "/gallery",
+    images: [
+      { src: "/hero-images/student3.jpg", alt: "Two students holding up their trophies", zoom: 1.06 },
+      { src: "/home/assembly-standing.jpg", alt: "Students standing in rows on the ground for morning assembly" },
+      { src: "/hero-images/student2.jpg", alt: "A row of students in uniform with arms folded" },
+    ],
+  },
+  {
+    title: "Early Years",
+    subtitle: "Happy first steps",
+    body: "From Play Group to UKG, our youngest learners explore, play and grow in a caring, joyful environment.",
+    href: "/admissions",
+    images: [
+      { src: "/home/nursery.jpg", alt: "Nursery class seated with their teachers", position: "50% 88%", zoom: 1.75 },
+      { src: "/home/lkg.jpg", alt: "LKG class seated with their teachers", position: "50% 72%", zoom: 1.6 },
+      { src: "/home/primary-class.jpg", alt: "Young students in red and blue uniforms outdoors" },
+    ],
+  },
+];
 
 export default function Home() {
   return (
-    <>
-      <Navbar />
-
-      <main className="overflow-x-hidden bg-white">
-        <Hero />
-
-        <PrincipalMessage />
-
-        <Achievements />
-
-        <WhyChoose />
-
-        <GalleryPreview />
-
-        {/* Admission CTA Card Banner */}
-        <section className="bg-gray-50 px-4 py-16 sm:px-6 sm:py-20">
-          <div className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-slate-950 px-6 py-12 text-center shadow-2xl sm:px-12 sm:py-16 border border-white/10">
-            {/* Soft Ambient Glow */}
-            <div className="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full bg-yellow-500/20 blur-3xl" />
-            <div className="pointer-events-none absolute -right-20 -bottom-20 h-64 w-64 rounded-full bg-amber-500/20 blur-3xl" />
-
-            <div className="relative z-10">
-              <span className="inline-flex items-center gap-2 rounded-full border border-yellow-400/30 bg-yellow-400/10 px-4 py-1 text-xs font-bold text-yellow-300">
-                Admissions Open 2026–27
-              </span>
-
-              <h2 className="mt-5 text-3xl font-black leading-tight text-white sm:text-4xl md:text-5xl">
-                Ready to Join St. An&apos;s School Family?
-              </h2>
-
-              <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base md:text-lg">
-                Secure your child&apos;s seat for the upcoming academic session. Experience excellence in education, character building, and holistic growth.
-              </p>
-
-              <div className="mt-8">
-                <Link
-                  href="/admissions"
-                  className="inline-flex items-center gap-2 rounded-full bg-yellow-400 px-8 py-3.5 text-sm font-black text-slate-950 shadow-lg transition-all duration-300 hover:scale-105 hover:bg-yellow-300 hover:shadow-[0_0_25px_rgba(250,204,21,0.4)]"
-                >
-                  Apply Online Now →
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <Footer />
-    </>
+    <div>
+      <SiteHeader />
+      <NewsToast />
+      <SmoothScroll>
+        <main className="overflow-x-hidden bg-[#F4F2EC]">
+          <HomeHero />
+          <IntroSection />
+          <FeatureCollage feature={features[0]} />
+          <FeatureCollage feature={features[1]} reverse />
+          <FeatureCollage feature={features[2]} />
+          <AtAGlance />
+          <ValuesMarquee />
+          <ExploreCards />
+          <MottoBand />
+          <AdmissionsCTA />
+        </main>
+        <Footer />
+      </SmoothScroll>
+    </div>
   );
 }

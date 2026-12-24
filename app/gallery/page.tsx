@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import Navbar from "@/components/Navbar";
+import SiteHeader from "@/components/site/SiteHeader";
+import PageHero from "@/components/site/PageHero";
 import Footer from "@/components/Footer";
 import GalleryClient, {
   type AutoGalleryImage,
@@ -88,28 +89,18 @@ export default function GalleryPage() {
 
   return (
     <>
-      <Navbar />
-
-      <main className="min-h-screen overflow-x-hidden bg-white pt-24 sm:pt-28">
-        <section className="mx-auto max-w-7xl px-4 py-12 text-center sm:px-6 sm:py-16">
-          <p className="text-sm font-semibold uppercase tracking-[4px] text-yellow-600 sm:tracking-[5px]">
-            School Memories
-          </p>
-
-          <h1 className="mt-4 text-4xl font-black leading-tight text-gray-900 sm:text-5xl md:text-6xl">
-            School Gallery
-          </h1>
-
-          <p className="mx-auto mt-5 max-w-3xl text-base leading-7 text-gray-600 sm:mt-6 sm:text-lg sm:leading-8">
-            Explore memorable moments, campus life, morning assembly, cultural
-            events, school trips, annual functions, classroom activities, sports,
-            and celebrations at St. An&apos;s Secondary School.
-          </p>
-        </section>
-
+      {/* No smooth-scroll wrapper here: the full-screen photo viewer needs normal page scrolling. */}
+      <SiteHeader />
+      <main className="min-h-screen overflow-x-hidden bg-[#F4F2EC]">
+        <PageHero
+          eyebrow="Gallery"
+          title="School"
+          highlight="Gallery"
+          intro="Campus life, morning assembly, cultural events, school trips, annual functions, sports and celebrations at St. An's."
+          image="/home/assembly-standing.jpg"
+        />
         <GalleryClient images={images} categories={categories} />
       </main>
-
       <Footer />
     </>
   );

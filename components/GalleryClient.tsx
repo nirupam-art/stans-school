@@ -78,8 +78,8 @@ export default function GalleryClient({
   return (
     <>
       {/* Category Buttons */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="mb-12 flex gap-3 overflow-x-auto pb-3 sm:mb-16 sm:flex-wrap sm:justify-center sm:overflow-visible sm:pb-0">
+      <section className="mx-auto max-w-[1180px] px-5 pt-16">
+        <div className="mb-12 flex gap-2 overflow-x-auto pb-3 sm:mb-14 sm:flex-wrap sm:overflow-visible sm:pb-0" role="group" aria-label="Filter photos by category">
           {categories.map((category) => (
             <button
               key={category}
@@ -88,10 +88,11 @@ export default function GalleryClient({
                 setSelectedCategory(category);
                 setSelectedIndex(null);
               }}
-              className={`shrink-0 rounded-full border px-5 py-3 text-sm font-semibold transition-all duration-300 sm:px-6 sm:text-base ${
+              aria-pressed={selectedCategory === category}
+              className={`h-12 shrink-0 border-2 px-5 text-sm font-extrabold uppercase tracking-wider transition-colors duration-300 ${
                 selectedCategory === category
-                  ? "scale-105 border-yellow-500 bg-yellow-500 text-black shadow-lg"
-                  : "border-gray-200 bg-white text-gray-700 hover:border-yellow-400 hover:text-yellow-600 hover:shadow-md"
+                  ? "border-[#0F2747] bg-[#0F2747] text-white"
+                  : "border-[#D9D3C4] bg-white text-[#0F2747] hover:border-[#C89B3C] hover:text-[#A87B22]"
               }`}
             >
               {category}
@@ -101,7 +102,7 @@ export default function GalleryClient({
       </section>
 
       {/* Gallery Grid */}
-      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 sm:pb-24">
+      <section className="mx-auto max-w-[1180px] px-5 pb-24">
         {filteredImages.length > 0 ? (
           <motion.div
             key={selectedCategory}
@@ -127,12 +128,12 @@ export default function GalleryClient({
           </motion.div>
         ) : (
           <div className="py-20 text-center sm:py-24">
-            <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl">
+            <h2 className="text-3xl font-black uppercase tracking-tight text-[#0F2747]">
               No photos found
             </h2>
 
-            <p className="mt-3 text-gray-500">
-              Add photos inside this folder and deploy again.
+            <p className="mt-3 text-[#5C6573]">
+              Photos for this category are coming soon.
             </p>
           </div>
         )}

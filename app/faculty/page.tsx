@@ -1,16 +1,11 @@
 import Image from "next/image";
-import Link from "next/link";
-import {
-  GraduationCap,
-  BookOpen,
-  Users,
-  Award,
-  ArrowLeft,
-  Mail,
-  Phone,
-} from "lucide-react";
-
-import Navbar from "@/components/Navbar";
+import { GraduationCap, BookOpen, Users, Award } from "lucide-react";
+import SiteHeader from "@/components/site/SiteHeader";
+import SmoothScroll from "@/components/site/SmoothScroll";
+import PageHero from "@/components/site/PageHero";
+import SectionIntro from "@/components/site/SectionIntro";
+import Reveal from "@/components/site/Reveal";
+import ShieldIcon from "@/components/site/ShieldIcon";
 import Footer from "@/components/Footer";
 
 const facultyMembers = [
@@ -88,186 +83,98 @@ const strengths = [
 export default function FacultyPage() {
   return (
     <>
-      <Navbar />
+      <SiteHeader />
+      <SmoothScroll>
+        <main className="overflow-x-hidden">
+          <PageHero
+            eyebrow="Faculty"
+            title="Dedicated"
+            highlight="Teachers"
+            intro="Meet the experienced and caring faculty of St. An's Secondary School, committed to academic excellence, discipline, values and holistic development."
+            image="/home/assembly-standing.jpg"
+          />
 
-      <main className="min-h-screen bg-white pt-24">
-        {/* Hero Section */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-yellow-900 py-20 text-white sm:py-24">
-          <div className="absolute inset-0 bg-black/25" />
-
-          <div className="relative mx-auto max-w-7xl px-4 text-center sm:px-6">
-            <p className="text-sm font-semibold uppercase tracking-[4px] text-yellow-400 sm:tracking-[5px]">
-              Our Faculty
-            </p>
-
-            <h1 className="mt-5 text-4xl font-black leading-tight sm:text-5xl md:text-7xl">
-              Dedicated Teachers,
-              <br />
-              <span className="text-yellow-400">Strong Foundation</span>
-            </h1>
-
-            <p className="mx-auto mt-6 max-w-3xl text-base leading-7 text-gray-200 sm:text-lg sm:leading-8 md:text-xl">
-              Meet the experienced and caring faculty of St. An&apos;s Secondary
-              School, committed to academic excellence, discipline, values, and
-              holistic development.
-            </p>
-
-            <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Link
-                href="/"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-white px-8 py-4 font-bold text-white transition hover:bg-white hover:text-black sm:w-auto"
-              >
-                <ArrowLeft size={20} />
-                Back to Home
-              </Link>
-
-              <Link
-                href="/contact"
-                className="w-full rounded-full bg-yellow-400 px-8 py-4 font-bold text-black shadow-xl transition hover:scale-105 hover:bg-yellow-500 sm:w-auto"
-              >
-                Contact School
-              </Link>
+          {/* Strengths */}
+          <section className="bg-[#F4F2EC] px-5 py-24 md:py-32">
+            <div className="mx-auto max-w-[1180px]">
+              <SectionIntro
+                eyebrow="Teaching Excellence"
+                title="Why Our Faculty"
+                highlight="Stands Out"
+                intro="Our educators work together to create a disciplined, supportive and inspiring learning environment for every child."
+              />
+              <Reveal as="ul" className="mt-14 grid gap-px bg-[#E3DED2] sm:grid-cols-2 lg:grid-cols-4">
+                {strengths.map((s) => (
+                  <li key={s.title} className="bg-[#F4F2EC] p-8">
+                    <ShieldIcon icon={s.icon} size="sm" />
+                    <h3 className="mt-6 text-xl font-black uppercase leading-tight tracking-tight text-[#0F2747]">{s.title}</h3>
+                    <p className="mt-3 leading-relaxed text-[#2E3A4D]">{s.description}</p>
+                  </li>
+                ))}
+              </Reveal>
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* Faculty Strengths */}
-        <section className="bg-gradient-to-b from-white to-yellow-50 py-16 sm:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <div className="mb-12 text-center sm:mb-14">
-              <p className="text-sm font-semibold uppercase tracking-[4px] text-yellow-600 sm:tracking-[5px]">
-                Teaching Excellence
-              </p>
-
-              <h2 className="mt-4 text-3xl font-black text-gray-900 sm:text-4xl md:text-5xl">
-                Why Our Faculty Stands Out
-              </h2>
-
-              <div className="mx-auto mt-6 h-1 w-24 rounded-full bg-yellow-500" />
-
-              <p className="mx-auto mt-7 max-w-3xl text-base leading-7 text-gray-600 sm:text-lg sm:leading-8">
-                Our educators work together to create a disciplined, supportive,
-                and inspiring learning environment for every child.
-              </p>
-            </div>
-
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-              {strengths.map((item) => {
-                const Icon = item.icon;
-
-                return (
-                  <div
-                    key={item.title}
-                    className="rounded-3xl border border-gray-100 bg-white p-6 text-center shadow-lg transition hover:-translate-y-2 hover:shadow-2xl sm:p-8"
-                  >
-                    <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-yellow-100">
-                      <Icon size={32} className="text-yellow-600" />
+          {/* Members */}
+          <section className="bg-white px-5 py-24 md:py-32">
+            <div className="mx-auto max-w-[1180px]">
+              <SectionIntro
+                eyebrow="Meet Our Team"
+                title="Faculty"
+                highlight="Members"
+                intro="Our teachers help students build knowledge, confidence, discipline and strong moral values."
+              />
+              <Reveal as="ul" className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                {facultyMembers.map((m) => (
+                  <li key={`${m.name}-${m.subject}`} className="group">
+                    <div className="relative aspect-[4/5] overflow-hidden bg-[#0F2747]">
+                      <Image
+                        src={m.image}
+                        alt={m.name}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <span className="absolute left-0 top-0 bg-[#C89B3C] px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-[#0F2747]">
+                        {m.role}
+                      </span>
                     </div>
-
-                    <h3 className="text-xl font-bold text-gray-900">
-                      {item.title}
-                    </h3>
-
-                    <p className="mt-4 leading-7 text-gray-600">
-                      {item.description}
-                    </p>
-                  </div>
-                );
-              })}
+                    <div className="relative -mt-10 mr-8 bg-white px-6 pt-6">
+                      <h3 className="text-2xl font-black uppercase leading-tight tracking-tight text-[#0F2747]">{m.name}</h3>
+                      <div className="mt-3 h-[3px] w-12 bg-[#C89B3C]" />
+                      <p className="mt-3 font-bold text-[#2E3A4D]">{m.subject}</p>
+                      <p className="mt-1 text-sm text-[#5C6573]">{m.qualification}</p>
+                    </div>
+                  </li>
+                ))}
+              </Reveal>
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* Faculty Members */}
-        <section className="py-16 sm:py-20 md:py-24">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <div className="mb-12 text-center sm:mb-16">
-              <p className="text-sm font-semibold uppercase tracking-[4px] text-yellow-600 sm:tracking-[5px]">
-                Meet Our Team
-              </p>
-
-              <h2 className="mt-4 text-3xl font-black text-gray-900 sm:text-4xl md:text-5xl">
-                Faculty Members
-              </h2>
-
-              <div className="mx-auto mt-6 h-1 w-24 rounded-full bg-yellow-500" />
-
-              <p className="mx-auto mt-7 max-w-3xl text-base leading-7 text-gray-600 sm:text-lg sm:leading-8">
-                Our teachers help students build knowledge, confidence,
-                discipline, and strong moral values.
-              </p>
-            </div>
-
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {facultyMembers.map((member) => (
-                <div
-                  key={`${member.name}-${member.subject}`}
-                  className="group overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-lg transition hover:-translate-y-2 hover:shadow-2xl"
-                >
-                  <div className="relative h-[340px] bg-gray-100 sm:h-[360px]">
-                    <Image
-                      src={member.image}
-                      alt={member.name}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover object-top transition duration-700 group-hover:scale-105"
-                    />
-                  </div>
-
-                  <div className="p-6 sm:p-7">
-                    <span className="inline-block rounded-full bg-yellow-100 px-4 py-1 text-sm font-bold text-yellow-700">
-                      {member.role}
-                    </span>
-
-                    <h3 className="mt-4 text-2xl font-black text-gray-900">
-                      {member.name}
-                    </h3>
-
-                    <p className="mt-2 font-semibold text-yellow-600">
-                      {member.subject}
-                    </p>
-
-                    <p className="mt-3 text-gray-600">
-                      {member.qualification}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-14 rounded-3xl bg-slate-900 p-6 text-center text-white shadow-2xl sm:p-8 md:p-12">
-              <h3 className="text-2xl font-black sm:text-3xl">
-                Want to know more about our faculty?
-              </h3>
-
-              <p className="mx-auto mt-4 max-w-2xl leading-7 text-gray-300">
-                Contact the school office for academic enquiries, admission
-                guidance, or teacher-related information.
-              </p>
-
-              <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-                <a
-                  href="tel:+918003616345"
-                  className="inline-flex w-full items-center justify-center gap-3 rounded-full bg-yellow-400 px-7 py-4 font-bold text-black transition hover:bg-yellow-500 sm:w-auto"
-                >
-                  <Phone size={20} />
+          {/* Contact band */}
+          <section className="bg-[#0F2747] px-5 py-20">
+            <div className="mx-auto flex max-w-[1180px] flex-col justify-between gap-8 md:flex-row md:items-end">
+              <div>
+                <h2 className="text-[clamp(2rem,4vw,3.2rem)] font-black uppercase leading-none tracking-tight text-white">
+                  Want to know more <span className="text-[#E4C06A]">about our faculty?</span>
+                </h2>
+                <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/85">
+                  Contact the school office for academic enquiries, admission guidance or teacher-related information.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-4">
+                <a href="tel:+918003616345" className="inline-flex h-14 items-center bg-[#C89B3C] px-8 text-sm font-extrabold uppercase tracking-wider text-[#0F2747] transition-colors hover:bg-[#E4C06A]">
                   Call School
                 </a>
-
-                <a
-                  href="mailto:schoolstans@gmail.com"
-                  className="inline-flex w-full items-center justify-center gap-3 rounded-full border border-white px-7 py-4 font-bold text-white transition hover:bg-white hover:text-black sm:w-auto"
-                >
-                  <Mail size={20} />
+                <a href="mailto:schoolstans@gmail.com" className="inline-flex h-14 items-center border-2 border-white px-8 text-sm font-extrabold uppercase tracking-wider text-white transition-colors hover:bg-white hover:text-[#0F2747]">
                   Email School
                 </a>
               </div>
             </div>
-          </div>
-        </section>
-      </main>
-
-      <Footer />
+          </section>
+        </main>
+        <Footer />
+      </SmoothScroll>
     </>
   );
 }

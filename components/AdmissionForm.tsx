@@ -94,19 +94,20 @@ export default function AdmissionForm() {
   };
 
   return (
-    <section className="bg-gray-50 py-14 sm:py-20">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6">
+    <section className="bg-[#F4F2EC] px-5 py-24 md:py-32">
+      <div className="mx-auto max-w-[1000px]">
         {/* Heading */}
-        <div className="mb-10 text-center">
-          <p className="font-semibold uppercase tracking-[4px] text-yellow-600">
+        <div className="mb-12">
+          <p className="text-sm font-extrabold uppercase tracking-[0.25em] text-[#A87B22]">
             Admission Enquiry
           </p>
 
-          <h2 className="mt-4 text-3xl font-black text-gray-900 sm:text-4xl md:text-5xl">
+          <h2 className="mt-4 text-[clamp(2.2rem,5vw,4rem)] font-black uppercase leading-[0.95] tracking-tight text-[#0F2747]">
             Admission Enquiry Form
           </h2>
 
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-gray-600 sm:text-lg">
+          <div className="mt-6 h-[5px] w-24 bg-[#C89B3C]" />
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#2E3A4D]">
             Fill the form and our admission team will contact you shortly.
           </p>
         </div>
@@ -114,7 +115,7 @@ export default function AdmissionForm() {
         {/* Success Message */}
         {sent && (
           <div className="mb-8 space-y-5">
-            <div className="rounded-2xl border border-green-300 bg-green-100 p-5 text-center text-green-800 sm:p-6">
+            <div className="border-l-4 border-green-600 bg-green-100 p-5 text-center text-green-800 sm:p-6">
               <h3 className="text-lg font-bold">
                 🎉 Admission Enquiry Submitted Successfully!
               </h3>
@@ -131,7 +132,7 @@ export default function AdmissionForm() {
                 href="https://wa.me/919413516345?text=Hello%20St.%20Ans%20School,%20I%20have%20submitted%20an%20admission%20enquiry%20through%20your%20website.%20Kindly%20assist%20me."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-green-600 px-6 py-3 font-semibold text-white shadow-md transition hover:bg-green-700 sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 bg-green-700 px-6 py-3 font-semibold text-white shadow-md transition hover:bg-green-700 sm:w-auto"
               >
                 💬 Chat with us on WhatsApp
               </a>
@@ -140,7 +141,7 @@ export default function AdmissionForm() {
         )}
 
         {statusMessage && statusMessage.type === "error" && (
-          <div className="mb-6 rounded-2xl border border-red-300 bg-red-50 p-4 text-center text-sm font-medium text-red-800">
+          <div className="mb-6 border-l-4 border-red-600 bg-red-50 p-4 text-center text-sm font-medium text-red-800">
             {statusMessage.text}
           </div>
         )}
@@ -149,10 +150,10 @@ export default function AdmissionForm() {
         <form
           ref={form}
           onSubmit={handleSubmit}
-          className="grid gap-5 rounded-3xl bg-white p-5 shadow-xl sm:p-8 md:grid-cols-2"
+          className="grid gap-5 border-t-[6px] border-[#C89B3C] bg-white p-6 shadow-[0_24px_60px_rgba(15,39,71,0.10)] sm:p-10 md:grid-cols-2"
         >
           <div>
-            <label className="mb-2 block text-sm font-semibold text-gray-700">
+            <label className="mb-2 block text-xs font-extrabold uppercase tracking-wider text-[#0F2747]">
               Student Name *
             </label>
             <input
@@ -164,7 +165,7 @@ export default function AdmissionForm() {
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-semibold text-gray-700">
+            <label className="mb-2 block text-xs font-extrabold uppercase tracking-wider text-[#0F2747]">
               Date of Birth *
             </label>
             <input
@@ -176,7 +177,7 @@ export default function AdmissionForm() {
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-semibold text-gray-700">
+            <label className="mb-2 block text-xs font-extrabold uppercase tracking-wider text-[#0F2747]">
               Gender *
             </label>
             <select
@@ -194,7 +195,7 @@ export default function AdmissionForm() {
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-semibold text-gray-700">
+            <label className="mb-2 block text-xs font-extrabold uppercase tracking-wider text-[#0F2747]">
               Class Applying For *
             </label>
             <select
@@ -224,7 +225,7 @@ export default function AdmissionForm() {
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-semibold text-gray-700">
+            <label className="mb-2 block text-xs font-extrabold uppercase tracking-wider text-[#0F2747]">
               Father&apos;s Name *
             </label>
             <input
@@ -236,7 +237,7 @@ export default function AdmissionForm() {
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-semibold text-gray-700">
+            <label className="mb-2 block text-xs font-extrabold uppercase tracking-wider text-[#0F2747]">
               Mother&apos;s Name
             </label>
             <input
@@ -247,7 +248,7 @@ export default function AdmissionForm() {
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-semibold text-gray-700">
+            <label className="mb-2 block text-xs font-extrabold uppercase tracking-wider text-[#0F2747]">
               Mobile Number *
             </label>
             <input
@@ -269,7 +270,7 @@ export default function AdmissionForm() {
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-semibold text-gray-700">
+            <label className="mb-2 block text-xs font-extrabold uppercase tracking-wider text-[#0F2747]">
               Email Address *
             </label>
             <input
@@ -282,7 +283,7 @@ export default function AdmissionForm() {
           </div>
 
           <div className="md:col-span-2">
-            <label className="mb-2 block text-sm font-semibold text-gray-700">
+            <label className="mb-2 block text-xs font-extrabold uppercase tracking-wider text-[#0F2747]">
               Address
             </label>
             <textarea
@@ -294,7 +295,7 @@ export default function AdmissionForm() {
           </div>
 
           <div className="md:col-span-2">
-            <label className="mb-2 block text-sm font-semibold text-gray-700">
+            <label className="mb-2 block text-xs font-extrabold uppercase tracking-wider text-[#0F2747]">
               Any Query
             </label>
             <textarea
@@ -312,16 +313,16 @@ export default function AdmissionForm() {
               md:col-span-2
               mt-2
               w-full
-              rounded-full
-              bg-yellow-500
+              bg-[#0F2747]
               px-8
-              py-4
-              font-bold
-              text-black
-              shadow-lg
-              transition
-              hover:bg-yellow-600
-              hover:scale-[1.01]
+              py-5
+              text-sm
+              font-extrabold
+              uppercase
+              tracking-wider
+              text-white
+              transition-colors
+              hover:bg-[#17365F]
               disabled:cursor-not-allowed
               disabled:opacity-60
             "
