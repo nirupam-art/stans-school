@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
+import FacultyManager from "@/components/admin/FacultyManager";
 import CrestSpinner from "@/components/site/CrestSpinner";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -43,6 +44,7 @@ import {
   Image as ImageIcon,
   Upload,
   FileImage,
+  GraduationCap,
 } from "lucide-react";
 
 export default function AdminDashboardPage() {
@@ -52,8 +54,8 @@ export default function AdminDashboardPage() {
   const [checkingAuth, setCheckingAuth] = useState(true);
   const [adminUser, setAdminUser] = useState<string | null>(null);
 
-  // Tab Navigation: 'admissions' | 'announcements' | 'gallery' | 'database'
-  const [activeTab, setActiveTab] = useState<"admissions" | "announcements" | "gallery" | "database">("admissions");
+  // Tab Navigation: 'admissions' | 'announcements' | 'gallery' | 'faculty' | 'database'
+  const [activeTab, setActiveTab] = useState<"admissions" | "announcements" | "gallery" | "faculty" | "database">("admissions");
 
   // Admissions State
   const [admissions, setAdmissions] = useState<AdmissionRecord[]>([]);
@@ -508,6 +510,18 @@ export default function AdminDashboardPage() {
           >
             <ImageIcon size={18} />
             Photo Gallery ({galleryPhotos.length})
+          </button>
+
+          <button
+            onClick={() => setActiveTab("faculty")}
+            className={`flex items-center gap-2 px-4 py-3 text-xs font-extrabold uppercase tracking-wider transition ${
+              activeTab === "faculty"
+                ? "bg-[#0F2747] text-white"
+                : "bg-white text-[#2E3A4D] hover:bg-[#0F2747]/5 hover:text-[#0F2747]"
+            }`}
+          >
+            <GraduationCap size={18} />
+            Faculty
           </button>
 
           <button
@@ -1087,6 +1101,9 @@ export default function AdminDashboardPage() {
             </div>
           </div>
         )}
+
+        {/* FACULTY */}
+        {activeTab === "faculty" && <FacultyManager notify={setNotification} />}
 
         {/* TAB 3: PHOTO GALLERY MANAGEMENT */}
         {activeTab === "gallery" && (

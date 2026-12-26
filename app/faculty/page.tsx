@@ -7,51 +7,19 @@ import SectionIntro from "@/components/site/SectionIntro";
 import Reveal from "@/components/site/Reveal";
 import ShieldIcon from "@/components/site/ShieldIcon";
 import Footer from "@/components/Footer";
+import { defaultFaculty, getFaculty } from "@/lib/faculty";
 
-const facultyMembers = [
-  {
-    name: "Kishore Singh Rajpurohit",
-    role: "Principal",
-    subject: "School Leadership & Administration",
-    qualification: "Experienced Educationist",
-    image: "/principal_new.png",
-  },
-  {
-    name: "Meenakshi",
-    role: "Senior Teacher",
-    subject: "Science",
-    qualification: "B.Sc, B.Ed",
-    image: "/Faculty/meenakshi.png",
-  },
-  {
-    name: "Bhagwati",
-    role: "Teacher",
-    subject: "Mathematics",
-    qualification: "M.Sc, B.Ed",
-    image: "/Faculty/bhagwati.png",
-  },
-  {
-    name: "Sapna",
-    role: "Teacher",
-    subject: "English",
-    qualification: "M.A, B.Ed",
-    image: "/Faculty/sapna.png",
-  },
-  {
-    name: "Komal",
-    role: "Teacher",
-    subject: "Social Science",
-    qualification: "M.A, B.Ed",
-    image: "/Faculty/komal.png",
-  },
-  {
-    name: "Faculty Member Name",
-    role: "Teacher",
-    subject: "Hindi",
-    qualification: "M.A, B.Ed",
-    image: "/logo.png",
-  },
-];
+/** Refresh from the database at most once a minute (admin edits also refresh it at once). */
+export const revalidate = 60;
+
+async function loadFaculty() {
+  const res = await getFaculty();
+  if (res.ok) return res.data;
+  // Before the table exists, and if Supabase is unreachable during a build, use the built-in list.
+  if (res.missingTable || process.env.NEXT_PHASE === "phase-production-build") return defaultFaculty;
+  // Otherwise fail this refresh, so Next.js keeps serving the last good page.
+  throw new Error(`Faculty list unavailable: ${res.error}`);
+}
 
 const strengths = [
   {
@@ -80,7 +48,9 @@ const strengths = [
   },
 ];
 
-export default function FacultyPage() {
+export default async function FacultyPage() {
+  const facultyMembers = await loadFaculty();
+
   return (
     <>
       <SiteHeader />
@@ -126,14 +96,14 @@ export default function FacultyPage() {
               />
               <Reveal as="ul" className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
                 {facultyMembers.map((m) => (
-                  <li key={`${m.name}-${m.subject}`} className="group">
+                  <li key={m.sort_order + m.name} className="group">
                     <div className="relative aspect-[4/5] overflow-hidden bg-[#0F2747]">
                       <Image
-                        src={m.image}
-                        alt={m.name}
+                        src={m.image || "/crest.png"}
+                        alt={m.image ? m.name : ""}
                         fill
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                        className={`transition-transform duration-700 group-hover:scale-105 ${m.image ? "object-cover object-top" : "object-contain p-14"}`}
                       />
                       <span className="absolute left-0 top-0 bg-[#C89B3C] px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-[#0F2747]">
                         {m.role}
