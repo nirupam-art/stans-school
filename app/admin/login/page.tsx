@@ -5,7 +5,7 @@ import CrestSpinner from "@/components/site/CrestSpinner";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { LockKeyhole, Mail, ArrowLeft, Info } from "lucide-react";
+import { LockKeyhole, Mail, ArrowLeft, Info, Eye, EyeOff } from "lucide-react";
 
 import { supabase } from "@/lib/supabase";
 
@@ -14,6 +14,7 @@ export default function AdminLoginPage() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
   const [loading, setLoading] = useState(false);
   const [checkingExistingSession, setCheckingExistingSession] = useState(true);
@@ -133,14 +134,23 @@ export default function AdminLoginPage() {
                 <LockKeyhole size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#7A828E]" aria-hidden="true" />
                 <input
                   id="password"
-                  type="password"
+                  type={showPassword ? "text" : "password"}
                   required
                   autoComplete="current-password"
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
                   placeholder="••••••••"
-                  className="h-14 w-full border-2 border-[#D9D3C4] bg-white pl-11 pr-4 text-[#1C2430] outline-none transition focus:border-[#0F2747]"
+                  className="h-14 w-full border-2 border-[#D9D3C4] bg-white pl-11 pr-14 text-[#1C2430] outline-none transition focus:border-[#0F2747]"
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((visible) => !visible)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-controls="password"
+                  className="absolute right-0 top-0 flex h-14 w-14 items-center justify-center text-[#7A828E] transition hover:text-[#0F2747]"
+                >
+                  {showPassword ? <EyeOff size={20} aria-hidden="true" /> : <Eye size={20} aria-hidden="true" />}
+                </button>
               </div>
             </div>
 
