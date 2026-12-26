@@ -15,7 +15,7 @@ const SEEN_KEY = "stans-news-toast-seen";
 
 /**
  * Homepage news pop-up: the latest notices slide in one at a time, each with a gold countdown bar,
- * then vanish. Hover pauses it, ✕ dismisses it, and it shows once per browser session.
+ * then vanish. It only shows over the hero and waits while the visitor is further down. Hover pauses it, ✕ dismisses it, and it shows once per browser session.
  * Must render outside SmoothScroll (it is position: fixed).
  */
 export default function NewsToast() {
@@ -23,6 +23,7 @@ export default function NewsToast() {
   const [index, setIndex] = useState(0);
   const [visible, setVisible] = useState(false);
   const [paused, setPaused] = useState(false);
+  const [onHero, setOnHero] = useState(true);
   const finished = useRef(false);
   const reduce = useReducedMotion();
 
@@ -51,6 +52,17 @@ export default function NewsToast() {
     return () => window.clearTimeout(t);
   }, []);
 
+  // Only show over the hero: hide once its bottom edge has scrolled up to about the pop-up's height.
+  useEffect(() => {
+    const hero = document.getElementById("home");
+    if (!hero) return;
+    const observer = new IntersectionObserver(([entry]) => setOnHero(entry.isIntersecting), {
+      rootMargin: "-55% 0px 0px 0px",
+    });
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, []);
+
   const dismiss = () => {
     finished.current = true;
     setVisible(false);
@@ -76,7 +88,9 @@ export default function NewsToast() {
     <div
       role="status"
       aria-live="polite"
-      className="pointer-events-none fixed inset-x-4 top-[150px] z-[45] flex justify-end sm:inset-x-auto sm:right-6 lg:top-[164px]"
+      className={`pointer-events-none fixed inset-x-4 top-[150px] z-[45] flex justify-end transition-[opacity,visibility] duration-300 sm:inset-x-auto sm:right-6 lg:top-[164px] ${
+        onHero ? "visible opacity-100" : "invisible opacity-0"
+      }`}
     >
       <AnimatePresence onExitComplete={onExitComplete}>
         {visible && item && (
@@ -144,7 +158,7 @@ export default function NewsToast() {
             <div className="h-[4px] bg-[#F4F2EC]">
               <div
                 className="news-countdown h-full origin-left bg-[#C89B3C]"
-                style={{ animationDuration: `${SHOW_SECONDS}s`, animationPlayState: paused ? "paused" : "running" }}
+                style={{ animationDuration: `${SHOW_SECONDS}s`, animationPlayState: paused || !onHero ? "paused" : "running" }}
                 onAnimationEnd={() => setVisible(false)}
               />
             </div>
