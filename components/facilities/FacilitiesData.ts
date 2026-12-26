@@ -16,8 +16,8 @@ export const facilities: Facility[] = [
     id: "academics",
     title: "Smart Classrooms",
     icon: MonitorSmartphone,
-    image: "/hero-images/student1.jpg",
-    imageAlt: "Students gathered around a computer with the principal",
+    image: "/facilities/smart-classroom.jpg",
+    imageAlt: "Students watching a science lesson on the smart board with their teacher",
     description:
       "Our classrooms are equipped with modern teaching aids that make learning interactive, engaging, and enjoyable for every student.",
     features: ["Digital Learning", "Projector Enabled", "Comfortable Seating", "Interactive Teaching"],
@@ -41,6 +41,8 @@ export const facilities: Facility[] = [
     id: "library",
     title: "Library",
     icon: Library,
+    image: "/facilities/library.jpg",
+    imageAlt: "Library shelves filled with textbooks and storybooks",
     description:
       "A peaceful library filled with academic books, reference materials, newspapers, and storybooks to develop reading habits.",
     features: ["Reference Books", "Story Books", "Reading Corner", "Daily Newspapers"],
@@ -59,8 +61,8 @@ export const facilities: Facility[] = [
     id: "safety",
     title: "Safe & Secure Campus",
     icon: ShieldCheck,
-    image: "/home/assembly-wide.jpg",
-    imageAlt: "Students lined up on the school ground for morning assembly",
+    image: "/facilities/campus.jpg",
+    imageAlt: "The school courtyard with classrooms on every side",
     description:
       "Student safety is our highest priority with a disciplined environment and secure campus infrastructure.",
     features: ["Safe Environment", "Disciplined Campus", "Student Monitoring", "Clean Environment"],
